@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="../design-system/tokens.css"><link rel="stylesheet" href="home.css">
 </head>
 <body>
-<!-- אופציה א' לדף הבית. כל המספרים והמחירים להמחשה, עד שהלקוח מאשר. כתובות ההצטרפות והכניסה עוד חסרות: data-missing -->
+<!-- דף בית 1, האופציה המומלצת. דף בית 2 (home2.html) הוא אותו דף בצבעים כהים. כל המספרים והמחירים להמחשה, עד שהלקוח מאשר. כתובות ההצטרפות והכניסה עוד חסרות: data-missing -->
 <a class="skip" href="#main">דלגו לתוכן</a>
 <header class="top" data-zone="תפריט" data-nogap><div class="wrap">
   <a class="logo" href="#main">המכירה<br>לקהילה</a>
-  <nav aria-label="תפריט ראשי"><a href="#who">המכירה לקהילה</a><a href="#how">עוברים לקניה חכמה</a><a href="#contact">השאלות שלכם</a><a href="#contact">נקודת איסוף קרובה</a></nav>
+  <nav aria-label="תפריט ראשי"><a class="ab" aria-label="בית A" href="index.html" aria-current="page"><span>בית </span>A</a><a class="ab" aria-label="בית B" href="home2.html"><span>בית </span>B</a><a href="#who">המכירה לקהילה</a><a href="#how">עוברים לקניה חכמה</a><a href="#contact">השאלות שלכם</a><a href="#contact">נקודת איסוף קרובה</a></nav>
   <div class="acts"><a class="pill dark" href="#" data-missing><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M8 7h9v9"/></svg></i>הרשמה</a><a class="pill" href="#" data-missing><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></i>כניסה</a></div>
 </div></header>
 
@@ -32,7 +32,7 @@
     <p><span class="ln">בכל שבוע נפתחת מכירה חדשה של מזון ומוצרי בית<span class="dot">.</span></span> <span class="ln">נכנסים, בוחרים מהרשימה, ואוספים ליד הבית<span class="dot">.</span></span></p>
     <a class="btn" href="#" data-missing>כניסה למכירה השבועית</a>
   </div>
-  <div class="d-fit" id="app" data-dash="3c" data-rest="0" data-box="ויז'ואל" role="img" aria-label="הדמיה של אזור הלקוח: המכירה פתוחה, מוצרים על מדף, גרף עולה, גרף יורד ותרשים טבעת"></div>
+  <div class="d-fit" id="app" data-dash="3c" data-scroll data-rest="0" data-box="ויז'ואל" role="img" aria-label="הדמיה של אזור הלקוח: המכירה פתוחה, מוצרים על מדף, גרף עולה, גרף יורד ותרשים טבעת"></div>
 </section>
 
 <section class="proof" id="proof" data-zone="הוכחה"><div class="wrap">
@@ -74,7 +74,6 @@
     <div><h3>המכירה לקהילה</h3><a href="#who">מי אנחנו</a><a href="#" data-missing>תקנון</a><a href="#" data-missing>תנאי שימוש</a><a href="#" data-missing>מדיניות פרטיות</a><a href="#" data-missing>הצהרת נגישות</a></div>
   </div>
   <p class="tiny">טיוטת עיצוב. המספרים, המחירים והמוצרים להמחשה.</p>
-  <div class="bigplus" aria-hidden="true"></div>
 </div></footer>
 <button class="stop" type="button"></button>
 <script src="../design-system/visuals.js"></script><script src="../design-system/dashboard.js"></script><script src="home.js"></script><script src="../design-system/layers.js"></script>

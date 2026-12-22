@@ -79,11 +79,10 @@ $$('[data-scene]').forEach(el => { const s = steps[el.dataset.scene](); show(el,
 const big = hero(false), small = hero(true), setHero = () => { $('#hero').classList.remove('live'); $('#hero').setAttribute('role', 'img'); show($('#hero'), phone.matches ? small : big); }; setHero();
 dashStart(); // האזור השני: הדשבורד של הלקוח, מתוך design-system/dashboard.js
 const wa = scene(6), P = ['M1000 0v30q0 35-35 35H635q-35 0-35 35v30', 'M600 0v130', 'M200 0v30q0 35 35 35h330q35 0 35 35v30'];
-$('.join').innerHTML = `<svg class="lines" viewBox="0 0 1200 130" preserveAspectRatio="none">${P.map(d => `<path class="ln" d="${d}"/>`).join('')}${P.map((d, i) => `<path class="dot v-a" pathLength="100" ${wa([[i * 2, 'stroke-dasharray:10 200;stroke-dashoffset:10;opacity:0'], [i * 2 + .05, 'stroke-dasharray:10 200;stroke-dashoffset:8;opacity:1'], [i * 2 + 1.1, 'stroke-dasharray:10 200;stroke-dashoffset:-90;opacity:1'], [i * 2 + 1.15, 'stroke-dasharray:10 200;stroke-dashoffset:-90;opacity:0']])} d="${d}"/>`).join('')}</svg><div class="cart v-a" ${wa([0, 1, 2].flatMap(i => [[i * 2 + 1.05, 'transform:none'], [i * 2 + 1.2, 'transform:scale(1.1)', OUT], [i * 2 + 1.6, 'transform:none']]))}>${bag}</div>`;
-$('.join').dataset.rest = 1.8;
-$('.deals .grid').innerHTML = [['oil', 'שמן זית כתית', '750 מ"ל', 32, 39], ['milk', 'חלב טרי', '1 ליטר', 6, 8], ['jam', 'ריבת דובדבנים', '340 גרם', 11, 14], ['rice', 'אורז פרסי', '1 ק"ג', 8, 10], ['soap', 'נוזל כביסה', '3 ליטר', 24, 31]].map(([k, n, u, p, o], i) =>
+if ($('.join')) $('.join').innerHTML = `<svg class="lines" viewBox="0 0 1200 130" preserveAspectRatio="none">${P.map(d => `<path class="ln" d="${d}"/>`).join('')}${P.map((d, i) => `<path class="dot v-a" pathLength="100" ${wa([[i * 2, 'stroke-dasharray:10 200;stroke-dashoffset:10;opacity:0'], [i * 2 + .05, 'stroke-dasharray:10 200;stroke-dashoffset:8;opacity:1'], [i * 2 + 1.1, 'stroke-dasharray:10 200;stroke-dashoffset:-90;opacity:1'], [i * 2 + 1.15, 'stroke-dasharray:10 200;stroke-dashoffset:-90;opacity:0']])} d="${d}"/>`).join('')}</svg><div class="cart v-a" ${wa([0, 1, 2].flatMap(i => [[i * 2 + 1.05, 'transform:none'], [i * 2 + 1.2, 'transform:scale(1.1)', OUT], [i * 2 + 1.6, 'transform:none']]))}>${bag}</div>`;
+if ($('.join')) $('.join').dataset.rest = 1.8;
+if ($('.deals')) $('.deals .grid').innerHTML = [['oil', 'שמן זית כתית', '750 מ"ל', 32, 39], ['milk', 'חלב טרי', '1 ליטר', 6, 8], ['jam', 'ריבת דובדבנים', '340 גרם', 11, 14], ['rice', 'אורז פרסי', '1 ק"ג', 8, 10], ['soap', 'נוזל כביסה', '3 ליטר', 24, 31]].map(([k, n, u, p, o], i) =>
   `<article class="item${i ? '' : ' main'}"><span class="off">-${Math.round((1 - p / o) * 100)}%</span><div class="pic" aria-hidden="true">${goods[k]}</div><h3>${n}</h3><p class="u">${u}</p><p class="p"><b>₪${p}</b><s dir="ltr">₪${o}</s></p><a class="add" href="#" data-missing aria-label="${n}, להזמנה במערכת">${i ? plus : plus.replaceAll('#F04F52', '#1D273F').replaceAll('#B3262F', '#30BA9D')}</a></article>`).join('');
-$('.bigplus').innerHTML = plus;
 document.head.append(Object.assign(document.createElement('style'), { textContent: css.slice(from).join('\n') }));
 
 /* התאמת הלוחות לגודל המסך */
@@ -92,7 +91,7 @@ const ro = new ResizeObserver(es => es.forEach(e => place(e.target))); fits.forE
 phone.addEventListener('change', () => { clearTimeout(wait); setHero(); fits.forEach(place); });
 
 /* תנועה: רק מה שנראה, עם כפתור עצירה */
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, stop = $('.stop'), live = [...fits, $('#app'), $('.join')], seen = new Set(); let on = !calm, again = false, wait = 0; // again = ההירו רץ שוב אחרי ה-X, גם אם שאר התנועה בדף נעצרה
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, stop = $('.stop'), live = [...fits, $('#app'), $('.join')].filter(Boolean), seen = new Set(); let on = !calm, again = false, wait = 0; // again = ההירו רץ שוב אחרי ה-X, גם אם שאר התנועה בדף נעצרה
 const draw = () => { live.forEach(e => e.style.setProperty('--play', (on || (again && e.id === 'hero')) && seen.has(e) ? 'running' : 'paused')); stop.setAttribute('aria-label', on ? 'לעצור את התנועה' : 'להפעיל את התנועה'); stop.innerHTML = `<svg viewBox="0 0 18 18"><path d="${on ? 'M3 2h4v14H3zM11 2h4v14h-4z' : 'M4 1v16l12-8z'}"/></svg>`; };
 if (calm) live.forEach(e => e.style.setProperty('--from', `-${e.dataset.rest}s`));
 stop.addEventListener('click', () => { on = !on; draw(); });
@@ -113,10 +112,13 @@ if (!calm) {
 
 /* ערימת השלבים: כל כרטיס שמתכסה קטן ומתכהה מעט */
 const li = $$('.stack li'), roll = () => {
+  if (!li.length) return; // בדף בית 2 החלק הזה עוד לא קיים
   const r = li.map(e => e.getBoundingClientRect().top), pin = li.map(e => parseFloat(getComputedStyle(e).top) || 0), h = li[0].offsetHeight;
   li.forEach((e, i) => { let p = 0; for (let j = i + 1; j < li.length; j++) p += Math.max(0, Math.min(1, 1 - (r[j] - pin[j]) / h)); e.firstElementChild.style.cssText = p && !calm ? `transform:scale(${1 - .035 * p});filter:brightness(${1 - .07 * p})` : ''; });
 };
 let tick = 0; addEventListener('scroll', () => { tick ||= requestAnimationFrame(() => { tick = 0; roll(); }); }, { passive: true }); roll();
+/* מעבר בין בית A לבית B: נשארים באותו מקום בגלילה, כדי להשוות אזור מול אזור */
+try { const y = sessionStorage.getItem('ab-y'); sessionStorage.removeItem('ab-y'); if (y !== null) scrollTo({ top: +y, behavior: 'instant' }); $$('.ab').forEach(e => e.addEventListener('click', () => sessionStorage.setItem('ab-y', scrollY))); } catch {}
 $$('[data-missing]').forEach(e => e.addEventListener('click', ev => ev.preventDefault())); // הכתובות עוד חסרות
 /* ההירו אחרי שהסיפור נגמר: הפלוס, המתג והלב לחיצים (2026-12-22, דינה) */
 const scn = $('#hero'), acts = { '.h-add': 'להוסיף גזר לסל', '.h-tg': 'קונים חכם', '.h-heart': 'סימון כמועדף', '.h-x': 'לסגור את ההתראה ולהפעיל את ההדמיה שוב' };

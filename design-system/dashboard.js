@@ -28,7 +28,11 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
 .d-grid h3{font-size:28px;line-height:1;letter-spacing:.01em;margin:20px 0 8px}.d-grid figcaption p{font-size:18px;color:#596071;margin:0}
 .d-again{margin-top:14px;font:500 16px Ploni,sans-serif;color:#1D273F;background:none;border:1px solid #1d273f40;border-radius:8px;padding:7px 14px;cursor:pointer}.d-again:hover{background:#1d273f0f}.d-again:focus-visible{outline:3px solid #1D273F;outline-offset:3px}
 
-.dash,.dash *{animation-play-state:var(--play,running)!important}
+/* "המכירה פתוחה" נדלקת: אפור, שני הבהובים, ירוק, וטבעת אור אחת. אחר כך העיגול הלבן פועם כרגיל (דינה, 2026-12-22) */
+.dash .d-on{animation:d-on 1.2s step-end 1.1s both,d-glow .8s ease-out 1.85s}@keyframes d-on{0%,20%,46%{background:#CDD2DC}12%{background:#8FD8C8}38%{background:#5CC9B1}62%,100%{background:#30BA9D}}
+@keyframes d-glow{0%{box-shadow:0 0 0 0 #30ba9d99;scale:1}35%{scale:1.14}100%{box-shadow:0 0 0 16px #30ba9d00;scale:1}}
+.dash .d-on>.d-live{animation-delay:2.7s}
+.dash,.dash *{animation-play-state:var(--play,running)!important}.dash.hold,.dash.hold *{animation-play-state:paused!important}.dash.hold.done .d-live{animation-play-state:var(--play,running)!important}
 @media(prefers-reduced-motion:reduce){.dash *{animation:none!important}}` }));
 const box = (x, y, w, h, more = '') => `style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${more}"`;
 const l = (x, y, w, more = '') => `<i class="d-l" ${box(x, y, w, 8, more)}></i>`;
@@ -85,18 +89,45 @@ const mids = [
   // 4. נקודת האיסוף: ההזמנה בדרך אליה
   land(3, 0, -22, 0, 371, 54, `<div class="d-card" ${box(264, 14, 214, 80)}><svg ${box(150, 26, 44, 35)} viewBox="0 0 48 38">${goods.box}</svg>${Array.from({ length: 5 }, (_, i) => `<i class="d-pop" ${box(130 - i * 17, 54, 11, 5, `--d:${(.7 + i * .15).toFixed(2)}s;background:#CDD2DC`)}></i>`).join('')}<svg class="d-pop" ${box(18, 17, 36, 45, 'transform-origin:50% 100%;--d:1.500s')} viewBox="0 0 32 40"><path d="M16 40C6 28 0 22 0 15a16 16 0 0 1 32 0c0 7-6 13-16 25z" fill="#F04F52"/><circle cx="16" cy="15.500" r="6" fill="#fff"/></svg></div>`)];
 const o3 = (words, mid = '') => (words ? '' : land(0, 0, 18, 0, 359, 242, `<div ${box(58, 36, 602, 412, 'border-radius:12px;background:#F1F1F1;box-shadow:0 14px 34px #0f162829')}></div>`)) /* הריבוע המאחד: בצבע הרקע, קטן מהאלמנטים, והם יוצאים ממנו (דינה) */ + land(0, 0, 30, 0, 224, 276, `<div class="d-card" ${box(34, words ? 118 : 110, 380, 316)}><div ${box(10, 14, 360, 244, 'overflow:hidden')}><div ${box(0, -18, 360, 262)}>${drops}</div></div><i ${box(20, 258, 340, 12, 'background:#E4E7ED')}></i></div>`)
- + land(2, -34, -10, -2, 209, 54, `<div class="d-card" ${box(34, 14, words ? 350 : 206, 80)}><i class="d-dot" ${box(words ? 286 : 142, 16, 48, 48, 'background:#30BA9D')}><i class="d-dot d-live" ${box(17, 17, 14, 14, 'background:#fff')}></i></i><b style="right:80px;font-size:25px;${words ? 'top:28px">המכירה פתוחה' : 'top:50%;translate:0 -50%;line-height:var(--lh-sub);letter-spacing:var(--ls-sub);white-space:pre">המכירה\nפתוחה'}</b></div>`)
+ + land(2, -34, -10, -2, 209, 54, `<div class="d-card" ${box(34, 14, words ? 350 : 206, 80)}><i class="d-dot d-on" ${box(words ? 286 : 142, 16, 48, 48, 'background:#30BA9D')}><i class="d-dot d-live" ${box(17, 17, 14, 14, 'background:#fff')}></i></i><b style="right:80px;font-size:25px;${words ? 'top:28px">המכירה פתוחה' : 'top:50%;translate:0 -50%;line-height:var(--lh-sub);letter-spacing:var(--ls-sub);white-space:pre">המכירה\nפתוחה'}</b></div>`)
  + hello(words ? 408 : 502, 14, words) + (words ? upc(386, 118, 310, 0) : upc(364, 130, 310, 0)) + donut(370, 236, apple) + roll + mid;
 
 const all = { ...Object.fromEntries(mids.map((m, i) => ['3c' + (i + 1), o3(false, m)])), '3a': o3(true), '3c': o3(false), '1a': o1a, 2: o2 }, fit = new ResizeObserver(es => es.forEach(e => { e.target.firstElementChild.style.transform = `scale(${e.contentRect.width / 720})`; }));
 // הרשת עם כל האופציות זו ליד זו. גם המפה וגם /dashboard מציגים אותה
 const grid = list => `<div class="d-grid">${list.map(([k, n, d]) => `<figure><div class="d-tile"><div class="d-fit" data-dash="${k}" role="img" aria-label="דשבורד של לקוח: שלום ישראל, המכירה פתוחה, עלייה, ירידה ותרשימים"></div></div><figcaption><h3>${n}</h3><p>${d}</p><button class="d-again" type="button" data-again="${k}">להפעיל שוב</button></figcaption></figure>`).join('')}</div>`;
 window.dashGrid = '<p class="d-sub">3ג, רעיונות למקום הריק</p>' + grid([['3c1', 'רעיון 1: הקהילה', 'השכנים שקונים יחד, ופלוס להצטרפות.'], ['3c2', 'רעיון 2: חיפוש', 'שורת חיפוש של מוצר, עם סמן ירוק מהבהב.'], ['3c3', 'רעיון 3: השקית', 'שקית קניות שמוצרים מציצים ממנה.'], ['3c4', 'רעיון 4: נקודת האיסוף', 'ההזמנה בדרך לנקודת האיסוף.']]) + '<p class="d-sub">האופציות הקיימות</p>' + grid([['3a', 'אופציה 3א: עם "שלום, ישראל"', '"המכירה פתוחה" בכרטיס נפרד מעל המאכלים.'], ['3c', 'אופציה 3ג: אזור משתמש בלי מילים', 'ממשיכים איתה. באזור המשתמש רק תמונה ושני פסים, וכרטיס העלייה קרוב לכחול.'], ['1a', 'אופציה 1א: זה ליד זה', 'להשוואה. כרטיסים אחד ליד השני, בלי ריבוע מאחד.'], ['2', 'אופציה 2: הדוכן', 'להשוואה. אותם נתונים, בנויים ממוצרים.']]);
-const play = el => { el.innerHTML = `<div class="dash" aria-hidden="true">${all[el.dataset.dash]}</div>`; el.firstElementChild.style.transform = `scale(${el.clientWidth / 720})`; };
-// כל [data-dash] מקבל את האופציה שלו. האנימציה רצה פעם אחת, כשהוא נכנס למסך
+const play = (el, hold) => { el.innerHTML = `<div class="dash${hold ? ' hold' : ''}" aria-hidden="true">${all[el.dataset.dash]}</div>`; el.firstElementChild.style.transform = `scale(${el.clientWidth / 720})`; };
+/* בדף הבית (data-scroll) הגלילה מנהלת את הסיפור, כמו ב-50,000: גוללים למטה והוא מתקדם, גוללים למעלה והוא חוזר אחורה (דינה, 2026-12-22).
+   הסיפור רודף אחרי הגלילה, אבל אף פעם לא מהר מדי, כדי שגם מי שגולל מהר יראה אותו. LAG = כמה הוא מחכה אחרי שהגיעו, FWD ו-BACK = המהירות המרבית קדימה ובחזרה, פי הקצב המקורי */
+const END = 3400, LAG = 150, FWD = 1.3, BACK = 2.2;
+const scrub = el => {
+  const dash = el.firstElementChild, all = el.getAnimations({ subtree: true }); if (!all.length) return; // בלי תנועה: נשאר המצב הסופי
+  const pulse = all.filter(a => a.animationName === 'd-live'), story = all.filter(a => a.animationName !== 'd-live');
+  let cur = 0, last = 0, since = 0, raf = 0, near = false;
+  const paint = () => {
+    story.forEach(a => { a.currentTime = cur; });
+    const done = cur >= END; if (done === dash.classList.contains('done')) return;
+    pulse.forEach(a => { a.currentTime = done ? a.effect.getTiming().delay : 0; }); dash.classList.toggle('done', done); // הנקודות פועמות רק כשהסיפור נגמר
+  };
+  // מתחיל כשמרכז הוויז'ואל ב-88% מגובה המסך, ונגמר ב-73% (או במקום שאליו מגיעים מהקישור בתפריט, מה שקודם)
+  const target = () => {
+    const r = el.getBoundingClientRect(), mid = r.top + r.height / 2, link = mid - el.closest('section').getBoundingClientRect().top + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 8;
+    return END * Math.max(0, Math.min(1, 1 - (mid - Math.max(innerHeight * .73, link)) / (innerHeight * .15)));
+  };
+  const step = now => {
+    const to = target(), dt = Math.min(50, now - last); last = now;
+    if (!cur && to) since ||= now; else since = 0;
+    if (!since || now - since >= LAG) cur = to > cur ? Math.min(to, cur + dt * FWD) : Math.max(to, cur - dt * BACK);
+    paint(); raf = near && cur !== to ? requestAnimationFrame(step) : 0; if (!raf) since = 0;
+  };
+  const follow = () => { if (near && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) return follow(); cur = e.boundingClientRect.top < 0 ? END : 0; paint(); }).observe(el);
+  addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); paint();
+};
+// כל [data-dash] מקבל את האופציה שלו, ומחכה בפריים הראשון. האנימציה רצה פעם אחת, רק כשהגולש הגיע: 60% מהקומפוזיציה מעל 15% התחתונים של המסך (דינה, 2026-12-22)
 window.dashStart = () => {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); play(e.target); fit.observe(e.target); } }), { threshold: .3 });
-  document.querySelectorAll('[data-dash]').forEach(e => io.observe(e));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); e.target.firstElementChild.classList.remove('hold'); } }), { threshold: .6, rootMargin: '0px 0px -15%' });
+  document.querySelectorAll('[data-dash]').forEach(e => { play(e, true); fit.observe(e); 'scroll' in e.dataset ? scrub(e) : io.observe(e); });
   document.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', () => play(document.querySelector(`[data-dash="${b.dataset.again}"]`))));
 };
 })();

@@ -79,7 +79,6 @@ footer .wrap{position:relative;padding-top:clamp(90px,8vw,150px);padding-bottom:
 .end{display:flex;align-items:end;gap:60px;flex-wrap:wrap;margin-bottom:100px}.end h2{font-size:var(--giant)}
 .cols{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:40px 7%;position:relative;z-index:1}.cols div{display:flex;flex-direction:column;align-items:flex-start}.cols h3{margin-bottom:16px}.cols a{padding:7px 0;color:#C8CCD6;transition:color .2s}
 .tiny{font-size:var(--tiny);line-height:var(--lh-tiny);letter-spacing:var(--ls-tiny);font-weight:400;color:#C8CCD6;margin-top:80px}
-.bigplus{position:absolute;left:-70px;bottom:-60px;width:clamp(380px,34vw,640px)}.bigplus svg{display:block;width:100%}
 .stop{position:fixed;left:18px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 24px -8px #0f162880;cursor:pointer;display:grid;place-items:center}.stop svg{width:18px;fill:var(--navy)}
 
 @media(hover:hover) and (pointer:fine){
@@ -97,7 +96,7 @@ html{-webkit-tap-highlight-color:transparent;scrollbar-color:var(--navy) var(--b
 .hero,#who{overflow-x:clip}
 .cols a{padding:9px 0 10px}
 
-@media(max-width:1100px){.top nav{display:none}.grid{grid-template-columns:1fr 1fr;grid-template-rows:none}.item.main{grid-column:1/3;grid-row:auto}.head{flex-direction:column;align-items:start;gap:26px}}
+@media(max-width:1100px){.top nav a:not(.ab){display:none}.grid{grid-template-columns:1fr 1fr;grid-template-rows:none}.item.main{grid-column:1/3;grid-row:auto}.head{flex-direction:column;align-items:start;gap:26px}}
 @media(max-width:1023px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:20px}.hero .say{padding-top:3svh}.hero .fit{flex:1;height:auto;min-height:0}}
 @media(max-width:767px){
 .top .wrap{gap:10px}.acts{gap:12px}.btn{min-height:54px;padding:8px 28px 10px}.btn.sm{min-height:44px;padding:4px 15px 6px}
@@ -111,7 +110,7 @@ html{-webkit-tap-highlight-color:transparent;scrollbar-color:var(--navy) var(--b
 .join .lines{display:none}.join{margin-top:38px}.cart{width:110px;height:110px;margin:0;padding:27px;position:relative}
 .grid{gap:12px}.item{padding:16px;min-height:64vw}.item .pic{padding-top:5vw}.item .pic svg{height:28vw}.item .off{top:10px;right:10px;padding:6px 11px 7px}.item h3{font-size:4.9vw}.item .p{flex-direction:column;gap:2px}.item .p b{font-size:7vw}.item .add{width:13vw;height:13vw;left:10px;bottom:10px}
 .item.main{padding:22px;margin-top:8vw}.main .pic svg{height:74vw;margin-top:-18vw}.main h3{font-size:var(--title)}.main .p b{font-size:13vw}.main .add{width:22vw;height:22vw;left:18px;bottom:18px}
-.end{margin-bottom:16vw;gap:30px}.cols{grid-template-columns:1fr;gap:34px}.cols a{padding:9px 0}.tiny{margin-top:60vw}.bigplus{width:70vw;left:-14vw;bottom:8vw}.stop{left:12px;bottom:12px;width:44px;height:44px}
+.end{margin-bottom:16vw;gap:30px}.cols{grid-template-columns:1fr;gap:34px}.cols a{padding:9px 0}.stop{left:12px;bottom:12px;width:44px;height:44px}
 }
 @media(max-height:560px){.hero{height:auto}.hero .fit{min-height:360px}.stack li{position:static}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -157,6 +156,9 @@ html{-webkit-tap-highlight-color:transparent;scrollbar-color:var(--navy) var(--b
 .top .wrap{height:calc(var(--top) - 14px);padding-inline:28px;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 2px #DCE0E7}
 .logo{font-size:clamp(21px,19.5px + .401vw,27.2px);line-height:.85}
 .top nav a{font-size:var(--tiny);font-weight:500}
+/* בית A ובית B: מעבר בין שתי האופציות, רק להצגה ללקוח. מוחקים את שני הקישורים מהתפריט אחרי הבחירה */
+.top nav .ab[aria-current]{border-color:var(--coral)}
+@media(max-width:767px){.top nav{gap:4px}.top nav .ab{padding-inline:8px}.top nav .ab span{display:none}} /* בטלפון אין מקום, רק A ו-B */
 .acts{gap:12px}
 .pill{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 8px 0 22px;border-radius:25px;font:600 var(--tiny)/1 Ploni,sans-serif;box-shadow:inset 0 0 0 2px var(--navy);white-space:nowrap;transition:background .25s,color .25s}
 .pill i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--navy)}.pill svg{width:18px;height:18px}
@@ -215,7 +217,7 @@ main .hero.wrap{align-content:center;column-gap:var(--col-gap);row-gap:0}
 .end{display:grid;grid-template-columns:subgrid;align-items:end;gap:var(--in-m) var(--col-gap);margin-bottom:var(--in-l)}
 .end h2{grid-column:1/span 6}.end .btn{grid-column:7/-1;justify-self:start}
 .cols{grid-template-columns:subgrid;gap:var(--in-l) var(--col-gap)}.cols>div{grid-column:span 3}.cols h3{margin-bottom:var(--in-s)}
-@media(min-width:768px){.tiny{margin-top:var(--in-l)}}
+.tiny{margin-top:var(--in-l)}
 @media(max-width:1023px){.end h2,.end .btn{grid-column:1/-1}.cols>div{grid-column:span 4}}
 @media(max-width:767px){.cols>div{grid-column:1/-1}}
 
@@ -299,4 +301,20 @@ main .hero .say{container-type:inline-size}
 .who .say{container-type:inline-size}
 .who h2{font-size:min(var(--giant),calc(100cqi/10.15))}.who h2 .ln,.who .say p .ln{white-space:nowrap}
 .who .say p{width:min-content;max-width:100%}.who .say p .ln{display:block}.who .say .dot{display:none}
+}
+
+/* ============ סבב הטלפון (2026-12-22, דינה). בינתיים רק בבית A. כשעוברים לבית B: מוחקים מכאן את :root:not(.dark) ============ */
+/* כל המסכים: בין כותרת ההירו לפסקה הרווח הקטן (--in-s) ולא הבינוני. בין הפסקה לכפתור נשאר בינוני */
+:root:not(.dark) main .hero .say p{margin-top:calc(var(--in-s) - var(--in-m))}
+@media(max-width:767px){
+/* כותרת ההירו: תמיד שתי שורות, והגודל נגזר מרוחב המסך, כמו במחשב */
+:root:not(.dark) main .hero .say{container-type:inline-size}
+:root:not(.dark) .hero h1{font-size:min(var(--giant),calc(100cqi/10.15))}
+:root:not(.dark) .hero h1 :is(.l1,.l2){white-space:nowrap}
+/* טקסטים וכפתורים של האזורים: באמצע. בתוך כרטיסים וברשימת "איך מזמינים" היישור נשאר לימין */
+:root:not(.dark) :is(.hero .say,.who .say,.head>div){align-items:center;text-align:center}
+:root:not(.dark) :is(.head,.ways>h2,.end,.cols,.tiny){text-align:center}
+:root:not(.dark) .cols div{align-items:center}
+:root:not(.dark) .end .btn{justify-self:center}
+:root:not(.dark) :is(.hero .say p,.who .say p,.head p){text-wrap:balance}
 }
