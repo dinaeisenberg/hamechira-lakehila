@@ -76,9 +76,8 @@ const parts = [
   { n: 'ימי המכירה', u: 'מרביעי בערב עד ראשון ב-09:00', h: `<div class="p-week"><p>פתוח להזמנות</p><div>${days.map((d, i) => `<i${i < 5 ? ' class="on"' : ''}>${d}</i>`).join('')}</div></div>` },
   { n: 'אישור כהה', u: 'כשצריך אלמנט רגוע', h: ok('a') },
   { n: 'אישור במנטה', u: 'לרגע אחד של הצלחה', h: ok('b') }];
-const spot = [[216, 166], [562, 22], [126, 308], [96, 396], [652, 334], [634, 152]];
 
-const list = [basket(), meter(), product()], mixed = basket();
+const list = [basket(), meter(), product()];
 css.push(`@property --n{syntax:"<integer>";inherits:false;initial-value:0}
 .v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
 .v-st{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:linear-gradient(#F6F7F9,#E1E5EC)}
@@ -125,8 +124,7 @@ css.push(`@property --n{syntax:"<integer>";inherits:false;initial-value:0}
 .p-price{display:flex;align-items:center;gap:12px;height:68px;padding:0 24px 0 10px;border-radius:34px;background:#fff;box-shadow:inset 0 0 0 2px #DCE0E7;white-space:nowrap;direction:rtl}.p-price b{font-size:33px;direction:ltr}.p-price s{color:#596071;font-size:19px}.p-price em{font-style:normal;font-weight:700;font-size:18px;background:#F04F52;color:#1D273F;border-radius:24px;padding:14px 13px;direction:ltr}
 .p-ring{width:122px;height:122px;border:7px solid #F04F52;border-radius:50%;color:#F04F52;padding:24px}
 .p-week{width:262px;padding:20px 20px 22px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px #DCE0E7}.p-week p{font-size:20px;font-weight:700}.p-week div{display:flex;justify-content:space-between;margin-top:16px;position:relative}.p-week div::before{content:"";position:absolute;inset:0 0 0 64px;border-radius:15px;background:#30BA9D}.p-week i{position:relative;font-style:normal;width:28px;height:28px;display:grid;place-items:center;font-size:15px;color:#596071}.p-week .on{color:#1D273F;font-weight:700}
-.p-mix{position:relative;aspect-ratio:1000/500;border-radius:12px;overflow:hidden;background:linear-gradient(#F6F7F9,#E1E5EC)}.p-board{position:absolute;left:0;top:0;width:1000px;height:500px;transform-origin:0 0}.p-board>.v-sc{left:252px;top:34px}.p-board>.p-in{position:absolute}
-#parts h3.sub{scroll-margin-top:80px;font-size:clamp(26px,2.6vw,40px);margin:46px 0 16px}@media(max-width:700px){.p-wrap{overflow-x:auto}.p-mix{width:680px}}
+#parts h3.sub{scroll-margin-top:80px;font-size:clamp(26px,2.6vw,40px);margin:46px 0 16px}
 .v-grid h3{font-size:28px;line-height:1;letter-spacing:.01em;margin:20px 0 8px}.v-grid figcaption p{font-size:18px;color:#596071;max-width:26em}
 .v-grid figure{margin:0}.v-stop{font:500 16px Ploni,sans-serif;color:var(--navy);background:none;border:1px solid #1d273f40;border-radius:8px;padding:7px 14px;cursor:pointer}.v-stop:hover{background:#1d273f0f}`);
 document.head.append(Object.assign(document.createElement('style'), { textContent: css.join('\n') }));
@@ -136,14 +134,13 @@ window.visualsHTML = `<section id="vis"><div class="head"><h2>שלושה סיפ�
 
 window.visualsHTML += `<section id="parts"><div class="head"><h2>שמונה אלמנטים</h2><p>חתיכות שיצאו מתוך הסיפורים. כל אחת עומדת לבד, ומקשטת קומפוזיציות לאורך האתר.</p></div>
 <div class="v-grid p-grid">${parts.map((p, i) => `<figure><div class="p-tile" aria-hidden="true"><div class="p-in">${p.h}</div></div><figcaption><h3>${i + 1}. ${p.n}</h3><p>${p.u}</p></figcaption></figure>`).join('')}</div>
-<h3 class="sub">ביחד, סביב סל הקניות</h3><div class="p-wrap"><div class="p-mix" role="img" aria-label="סל הקניות במרכז ושישה אלמנטים מסביבו"><div class="p-board" aria-hidden="true"><div class="v-sc" data-rest="${mixed.rest}">${mixed.h}</div>${parts.slice(0, 6).map((p, i) => `<div class="p-in" style="left:${spot[i][0]}px;top:${spot[i][1]}px">${p.h}</div>`).join('')}</div></div></div>
 <h3 class="sub" id="dash">דשבורד הלקוח, לאזור השני בדף הבית</h3>${window.dashGrid}</section>`;
 
 window.V = { css, scene, at, bar, tap, check, bag, basket, meter, product, parts, ok, E, OUT, POP }; // לשימוש בדף הבית (home/)
 window.visualsStart = () => {
   const box = document.querySelector('main'), stop = box.querySelector('.v-stop'), sc = [...box.querySelectorAll('.v-sc')], areas = new Map(['#vis', '#parts'].map(q => [box.querySelector(q), false]));
   const fit = new ResizeObserver(es => es.forEach(e => { e.target.firstElementChild.style.transform = `scale(${e.contentRect.width / e.target.firstElementChild.offsetWidth})`; }));
-  box.querySelectorAll('.v-st,.p-mix').forEach(e => fit.observe(e));
+  box.querySelectorAll('.v-st').forEach(e => fit.observe(e));
   let on = !matchMedia('(prefers-reduced-motion:reduce)').matches;
   const draw = () => { areas.forEach((seen, a) => a.style.setProperty('--play', on && seen ? 'running' : 'paused')); stop.textContent = on ? 'לעצור את התנועה' : 'להפעיל את התנועה'; };
   if (!on) sc.forEach(s => s.style.setProperty('--from', `-${s.dataset.rest}s`)); // בלי תנועה: מוצג הרגע שבו הסיפור הושלם

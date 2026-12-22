@@ -10,7 +10,7 @@
 /* טקסט רציף: גודל טלפון ב-375, גודל מחשב ב-1920, קו ישר ביניהם (2026-12-21) */
 --huge:clamp(64px,50.41px + 3.625vw,120px);--giant:clamp(40px,31.75px + 2.201vw,74px);--title:clamp(32px,27.63px + 1.165vw,50px);--sub:clamp(22px,20.54px + .388vw,28px);--text:clamp(17px,15.79px + .324vw,22px);--tiny:clamp(13px,12.27px + .194vw,16px);
 /* מרווח שורות (lh, פי הגודל) ומרווח אותיות (ls, em) לכל גודל. עורכים במפה (http://localhost:4721/#type) */
---lh-huge:0.9;--ls-huge:-0.03em;
+--lh-huge:0.88;--ls-huge:-0.03em;
 --lh-giant:0.9;--ls-giant:-0.03em;
 --lh-title:1;--ls-title:-.03em;
 --lh-sub:0.9;--ls-sub:0.01em;

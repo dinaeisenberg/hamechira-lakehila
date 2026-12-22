@@ -59,7 +59,7 @@ const hero = small => {
   const st = 'm12 2.2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4L7.300 14 2.2 9.300l6.900-.8z';
   const stars = `<svg class="h-st" viewBox="0 0 133 24" stroke-width="1.6" stroke-linejoin="round"><path d="${st}" fill="#E0E4EA" stroke="#E0E4EA"/><g fill="#FFD02E" stroke="#FFD02E"><path d="${st}" style="clip-path:inset(-2px -2px -2px 30%)"/>${[1, 2, 3, 4].map(i => `<path d="${st}" transform="translate(${i * 27.2})"/>`).join('')}</g></svg>`;
   // התראה: יוצאת מתחת למחיר אחרי שהמוצר האחרון נכנס, והפעמון מצלצל. המיקום מהפיגמה, לפי דינה (node 18278-2)
-  const note = (x, y) => `<div class="h-note v-a" ${a([[6.5, 'transform:scale(0)', POP], [7, 'transform:none']], `left:${x}px;top:${y}px`)}><i><svg class="v-a" viewBox="0 0 24 24" ${a([[7.10, 'transform:rotate(0deg)'], [7.27, 'transform:rotate(16deg)'], [7.44, 'transform:rotate(-13deg)'], [7.61, 'transform:rotate(10deg)'], [7.78, 'transform:rotate(-7deg)'], [7.95, 'transform:rotate(4deg)'], [8.12, 'transform:rotate(0deg)']])}><path d="M12 3a6 6 0 0 0-6 6v4.500L4 17h16l-2-3.500V9a6 6 0 0 0-6-6z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><path d="M9.500 20a2.600 2.600 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span><b>הקניה הצליחה</b>היא תחכה בנקודת האיסוף</span><em class="h-x v-a" ${a([[7.9, 'transform:scale(0)', POP], [8.35, 'transform:none']])}><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1.500 1.500 9 9m0-9-9 9"/></svg></em></div>`; // ה-X מופיע כשהסיפור נגמר. סוגר את ההתראה, ואחרי 2 שניות הכול רץ שוב
+  const note = (x, y) => `<div class="h-note v-a" ${a([[6.5, 'transform:scale(0)', POP], [7, 'transform:none']], `left:${x}px;top:${y}px`)}><i><svg class="v-a" viewBox="0 0 24 24" ${a([[7.10, 'transform:rotate(0deg)'], [7.27, 'transform:rotate(16deg)'], [7.44, 'transform:rotate(-13deg)'], [7.61, 'transform:rotate(10deg)'], [7.78, 'transform:rotate(-7deg)'], [7.95, 'transform:rotate(4deg)'], [8.12, 'transform:rotate(0deg)']])}><path d="M12 3a6 6 0 0 0-6 6v4.500L4 17h16l-2-3.500V9a6 6 0 0 0-6-6z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><path d="M9.500 20a2.600 2.600 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span><b>הקניה הצליחה</b>היא תחכה בנקודת האיסוף</span><em class="h-x v-a" ${a([[7.9, 'transform:scale(0)', POP], [8.35, 'transform:none']])}><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.400"><path d="m1.500 1.500 9 9m0-9-9 9"/></svg></em></div>`; // ה-X מופיע כשהסיפור נגמר. סוגר את ההתראה, ואחרי 2 שניות הכול רץ שוב
   const press = 2.3; // הלחיצה על הפלוס
   const beat = Array.from({ length: Math.floor((T - 1.3) / 1.4) }, (_, i) => 1.3 + i * 1.4).flatMap(t => [[t, 'transform:none', SOFT], [t + .45, 'transform:scale(1.1)', SOFT], [t + 1.2, 'transform:none']]).map(([t, ...k]) => [t / PACE, ...k]);
   const prod = (x, y) => land(1, -40, 12, -2.5, x + 140, y + 171, `<div class="h-prod" style="left:${x}px;top:${y}px"><div class="h-pic"></div>${bar(108)}${bar(66)}<b class="h-pr v-num v-a" ${a([[press, '--n:32', SOFT], [press + 2.4, '--n:64']])}></b>
@@ -68,22 +68,7 @@ const hero = small => {
   const neu = (x, y) => land(6, 42, 16, 3, x + 156, y + 48, `<div class="h-new" style="left:${x}px;top:${y}px"><b class="v-a" ${a([[1.2, 'transform:translate(0,-26px) scale(1.85)', 'cubic-bezier(.45,0,.2,1)'], [3.9, 'transform:none']])}><b class="v-num v-a" ${a([[.7, '--n:0', 'cubic-bezier(.3,.4,.6,1)'], [3, '--n:14']])}></b></b><span><small>עלו השבוע</small>מוצרים חדשים</span></div>`) + `<svg class="h-spark v-a" viewBox="0 0 24 24" ${a([[1.9, sp(-284, -48, 0, 0), POP], [2.4, sp(-284, -48, 0), 'cubic-bezier(.45,0,.75,.75)'], [5, sp(-12, -48, 290), 'linear'], [5.08, sp(-3.5, -44.5, 300), 'linear'], [5.16, sp(0, -36, 310), 'cubic-bezier(.25,.4,.3,1)'], [6, sp(0, 0, 360)]], `left:${x + 297}px;top:${y + 33}px`)}><path d="M12 1c1.200 6.800 4.200 9.800 11 11-6.800 1.200-9.800 4.200-11 11-1.200-6.800-4.200-9.800-11-11 6.800-1.200 9.800-4.200 11-11z" fill="#FFD02E" stroke="#FFD02E" stroke-width="2" stroke-linejoin="round"/></svg>`;
   const last = `<i class="h-end" style="animation-duration:${end}s"></i>`; // מסמן מתי הסיפור נגמר, ואז הקומפוזיציה נפתחת ללחיצות
   return small ? { rest: T - .05, w: 461, hh: 460, h: last + sum(30, 33) + tot(0, 0) + tog(150, 370) }
-    : { rest: T - .05, w: 720, hh: 500, h: last + prod(50, 114) + sum(289, 33) + tot(240, 0) + note(193, 63) + neu(371, 314) + tog(344.5, 414.6) };
-};
-
-/* המסך של "מי אנחנו" */
-const app = () => {
-  const T = 9, a = scene(T), t1 = .8, t2 = 2.6, t3 = 4.6, out = 8.2, I = { h: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>', t: '<path d="M4 4h8l8 8-8 8-8-8zM8.5 8.5h.01"/>', b: '<path d="M5 8.5h14l1 11.5H4zM8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/>', l: '<path d="M5 4h14v16H5zM9 9h6M9 14h6"/>', p: '<path d="M12 21c-4-5-7-7.5-7-11.5a7 7 0 0 1 14 0C19 13.5 16 16 12 21z"/><circle cx="12" cy="9.5" r="2.3"/>' };
-  return { rest: 7, h: `<div class="board app"><div class="pt m"></div><div class="pt c"></div><div class="pt n"></div><div class="frame"><div class="scr">
-    <div class="menu"><b>הקניה שלי</b><div class="mi">${ic(I.h)}ראשי</div><div class="mi">${ic(I.t)}מבצעים</div>
-      <div class="mi up v-a" ${a([[t1, 'transform:none;box-shadow:0 0 0 0 #0f162800', OUT], [t1 + .6, 'transform:translateX(34px) scale(1.06);box-shadow:0 24px 34px -16px #0f162880'], [out, 'transform:translateX(34px) scale(1.06);box-shadow:0 24px 34px -16px #0f162880'], [out + .5, 'transform:none;box-shadow:0 0 0 0 #0f162800']])}>${ic(I.b)}הסל שלי<u class="v-a" ${a([[t1 + .6, 'transform:none'], [t1 + .75, 'transform:scale(1.3)', OUT], [t1 + 1.1, 'transform:none']])}><span class="v-num v-a" ${a([[t1 + .65, '--n:2', 'step-end'], [t1 + .7, '--n:3'], [out + .4, '--n:3', 'step-end'], [out + .5, '--n:2']])}></span></u></div>
-      <div class="mi">${ic(I.l)}ההזמנות שלי</div><div class="mi">${ic(I.p)}נקודת איסוף</div></div>
-    <div class="main-s"><b>מה קונים השבוע?</b>
-      <div class="r3"><div class="cd"><span>המכירה הבאה</span><b class="w">רביעי בערב</b></div><div class="cd k"><span>מוצרים חדשים</span><b>14</b></div>
-        <div class="cd"><span>החיסכון שלי</span><svg class="gr" viewBox="0 0 340 78" preserveAspectRatio="none" fill="none" stroke-width="6" stroke-linecap="round"><path d="M340 60C300 70 280 44 240 50S190 72 150 58 90 40 60 52 20 60 0 48" stroke="#E1E5EC"/><path class="v-a" ${a([[t2 - .01, 'stroke-dasharray:0 110;opacity:0'], [t2, 'stroke-dasharray:0 110;opacity:1'], [t2 + 1, 'stroke-dasharray:100 110;opacity:1'], [out, 'stroke-dasharray:100 110;opacity:1'], [out + .4, 'stroke-dasharray:100 110;opacity:0']])} d="M340 66C290 62 280 40 235 46S165 34 110 14" pathLength="100" stroke="#F04F52"/></svg>
-          <div class="bub v-a" ${a([[t2 + .9, 'transform:scale(.4);opacity:0', POP], [t2 + 1.3, 'transform:none;opacity:1'], [out, 'transform:none;opacity:1'], [out + .3, 'transform:none;opacity:0']], 'transform-origin:36px 110%')}>חסכתם ₪45</div></div></div>
-      <div class="r4">${[['milk', 6], ['jam', 11], ['rice', 8], ['soap', 24]].map(([k, p]) => `<div class="cd pr"><i>${goods[k]}</i>${bar(90)}<b dir="ltr">₪${p}</b></div>`).join('')}</div></div></div></div>
-    <div class="note v-a" ${a([[t3, 'transform:translateY(-36px) scale(.94);opacity:0', OUT], [t3 + .6, 'transform:none;opacity:1'], [out, 'transform:none;opacity:1'], [out + .4, 'transform:translateY(-20px);opacity:0']])}><i class="v-a" ${a([[t3 + .6, 'transform:none'], [t3 + .7, 'transform:rotate(16deg)'], [t3 + .85, 'transform:rotate(-14deg)'], [t3 + 1, 'transform:rotate(9deg)'], [t3 + 1.15, 'transform:none']])}>${bell}</i>ההזמנה מוכנה לאיסוף</div></div>` };
+    : { rest: T - .05, w: 720, hh: 500, h: last + prod(50, 114) + sum(289, 33) + tot(240, 0) + note(205, 49) + neu(371, 314) + tog(344.5, 414.6) };
 };
 
 /* הרכבה */
@@ -92,8 +77,7 @@ const show = (el, s) => { el.innerHTML = s.w ? `<div class="board${s.hh ? '' : '
 const steps = { form, product: V.product, meter: V.meter, pickup };
 $$('[data-scene]').forEach(el => { const s = steps[el.dataset.scene](); show(el, { h: s.h, rest: s.rest, w: 460 }); el.setAttribute('aria-hidden', 'true'); });
 const big = hero(false), small = hero(true), setHero = () => { $('#hero').classList.remove('live'); $('#hero').setAttribute('role', 'img'); show($('#hero'), phone.matches ? small : big); }; setHero();
-show($('#app'), app());
-$('.homes').innerHTML = Array.from({ length: 50 }, (_, k) => `<svg viewBox="0 0 40 40" style="--k:${k}"${k === 27 ? ' class="m"' : ''}><path d="M20 2 38 17v19a3 3 0 0 1-3 3H25V27H15v12H5a3 3 0 0 1-3-3V17z"/></svg>`).join('');
+dashStart(); // האזור השני: הדשבורד של הלקוח, מתוך design-system/dashboard.js
 const wa = scene(6), P = ['M1000 0v30q0 35-35 35H635q-35 0-35 35v30', 'M600 0v130', 'M200 0v30q0 35 35 35h330q35 0 35 35v30'];
 $('.join').innerHTML = `<svg class="lines" viewBox="0 0 1200 130" preserveAspectRatio="none">${P.map(d => `<path class="ln" d="${d}"/>`).join('')}${P.map((d, i) => `<path class="dot v-a" pathLength="100" ${wa([[i * 2, 'stroke-dasharray:10 200;stroke-dashoffset:10;opacity:0'], [i * 2 + .05, 'stroke-dasharray:10 200;stroke-dashoffset:8;opacity:1'], [i * 2 + 1.1, 'stroke-dasharray:10 200;stroke-dashoffset:-90;opacity:1'], [i * 2 + 1.15, 'stroke-dasharray:10 200;stroke-dashoffset:-90;opacity:0']])} d="${d}"/>`).join('')}</svg><div class="cart v-a" ${wa([0, 1, 2].flatMap(i => [[i * 2 + 1.05, 'transform:none'], [i * 2 + 1.2, 'transform:scale(1.1)', OUT], [i * 2 + 1.6, 'transform:none']]))}>${bag}</div>`;
 $('.join').dataset.rest = 1.8;
@@ -108,19 +92,24 @@ const ro = new ResizeObserver(es => es.forEach(e => place(e.target))); fits.forE
 phone.addEventListener('change', () => { clearTimeout(wait); setHero(); fits.forEach(place); });
 
 /* תנועה: רק מה שנראה, עם כפתור עצירה */
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, stop = $('.stop'), live = [...fits, $('.join')], seen = new Set(); let on = !calm, again = false, wait = 0; // again = ההירו רץ שוב אחרי ה-X, גם אם שאר התנועה בדף נעצרה
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, stop = $('.stop'), live = [...fits, $('#app'), $('.join')], seen = new Set(); let on = !calm, again = false, wait = 0; // again = ההירו רץ שוב אחרי ה-X, גם אם שאר התנועה בדף נעצרה
 const draw = () => { live.forEach(e => e.style.setProperty('--play', (on || (again && e.id === 'hero')) && seen.has(e) ? 'running' : 'paused')); stop.setAttribute('aria-label', on ? 'לעצור את התנועה' : 'להפעיל את התנועה'); stop.innerHTML = `<svg viewBox="0 0 18 18"><path d="${on ? 'M3 2h4v14H3zM11 2h4v14h-4z' : 'M4 1v16l12-8z'}"/></svg>`; };
 if (calm) live.forEach(e => e.style.setProperty('--from', `-${e.dataset.rest}s`));
 stop.addEventListener('click', () => { on = !on; draw(); });
 const io = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); draw(); }, { threshold: .15 }); live.forEach(e => io.observe(e)); draw();
 
-/* המספר והבתים */
-const num = $('.count');
-new IntersectionObserver(([e], o) => {
-  if (!e.isIntersecting) return; o.disconnect(); $('.homes').classList.add('on'); if (calm) return;
-  const t0 = performance.now(), go = t => { const p = Math.max(0, Math.min(1, (t - t0) / 1600)); num.textContent = Math.round(50000 * (1 - (1 - p) ** 3)).toLocaleString('en'); if (p < 1) requestAnimationFrame(go); };
-  requestAnimationFrame(go);
-}, { threshold: .4 }).observe($('.proof .wrap'));
+/* 50,000: רק טיפוגרפיה. השורות עולות מלמטה, ואז מתמלאות בצבע מימין לשמאל, שורה אחרי שורה, לפי הגלילה (2026-12-22, דינה. ההשראה: sparkplugin.com) */
+const big3 = $('.proof h2'), fills = $$('.proof .fill');
+if (!calm) {
+  let cur = 0, raf = 0, near = false; big3.classList.add('wait');
+  const paint = () => fills.forEach((e, i) => e.style.setProperty('--p', -20 + 120 * Math.max(0, Math.min(1, cur * fills.length - i))));
+  // מתחיל כשמרכז הכותרת ב-90% מגובה המסך, ונגמר כשהוא ב-45%. הצבע רודף אחרי הגלילה, ולכן התנועה רכה. גלילה חזרה למעלה מרוקנת אותו
+  const step = () => { const r = big3.getBoundingClientRect(), to = Math.max(0, Math.min(1, (.9 - (r.top + r.height / 2) / innerHeight) / .45)); cur += (to - cur) * .1; if (Math.abs(to - cur) < .001) cur = to; paint(); raf = near && cur !== to ? requestAnimationFrame(step) : 0; };
+  const follow = () => { if (near && !raf) raf = requestAnimationFrame(step); };
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) follow(); else { cur = e.boundingClientRect.top < 0 ? 1 : 0; paint(); } }).observe($('.proof'));
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); big3.classList.remove('wait'); } }, { threshold: .2 }).observe(big3);
+  addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); paint();
+}
 
 /* ערימת השלבים: כל כרטיס שמתכסה קטן ומתכהה מעט */
 const li = $$('.stack li'), roll = () => {
@@ -145,7 +134,9 @@ const wake = () => {
 };
 const act = {
   x: e => { // ההתראה חוזרת אל מתחת למחיר, ושתי שניות אחרי הלחיצה הסיפור רץ מההתחלה
-    const n = e.closest('.h-note'); n.inert = true; n.animate({ scale: [1, 1.03, 0] }, { duration: ms(380), easing: 'ease-in', fill: 'forwards' });
+    const n = e.closest('.h-note'); n.inert = true; // קודם ה-X מסתובב רבע סיבוב, ואז הכרטיס נסגר
+    const s = e.querySelector('svg'), r = parseFloat(getComputedStyle(s).rotate) || 0; s.animate({ rotate: [`${r}deg`, `${r + 90}deg`] }, { duration: ms(380), easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'forwards' });
+    n.animate({ scale: [1, 1.03, 0] }, { duration: ms(380), delay: ms(300), easing: 'ease-in', fill: 'forwards' });
     clearTimeout(wait); wait = setTimeout(() => { setHero(); place(scn); if (calm) return wake(); again = true; draw(); }, 2000);
   },
   tg: e => e.setAttribute('aria-pressed', String(!e.classList.toggle('is-off'))),
