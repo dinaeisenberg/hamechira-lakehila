@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>מערכת העיצוב: המכירה לקהילה</title>
+<style>
+@font-face{font-family:"Tel Aviv";src:url("../fonts/tel aviv/web/telaviv-brutalistbold.woff2");font-weight:700}
+@font-face{font-family:Ploni;src:url(../fonts/ploni/web/ploni-regular-aaa.woff2);font-weight:400}
+@font-face{font-family:Ploni;src:url(../fonts/ploni/web/ploni-medium-aaa.woff2);font-weight:500}
+@font-face{font-family:Ploni;src:url(../fonts/ploni/web/ploni-demibold-aaa.woff2);font-weight:600}
+@font-face{font-family:Ploni;src:url(../fonts/ploni/web/ploni-bold-aaa.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+:root{--navy:#1D273F;--night:#0F1628;--coral:#F04F52;--teal:#30BA9D;--side:clamp(18px,4vw,76px)}
+body{font-family:Ploni,sans-serif;color:var(--navy);background:#fff;line-height:1.35;font-size:18px}
+h1,h2,h3,.big{font-family:"Tel Aviv",sans-serif;font-weight:700;letter-spacing:-.025em;line-height:.95;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:-9999px}.skip:focus{inset-inline-start:16px;top:16px;background:#fff;padding:8px 14px;z-index:9}
+.top{padding:44px var(--side) 34px;display:flex;flex-wrap:wrap;gap:20px 60px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(38px,6vw,92px)}
+.top p{max-width:34em}
+.jump{position:sticky;top:0;z-index:5;background:#fff;border-block:1px solid #1d273f22;padding:10px var(--side);display:flex;gap:6px;overflow-x:auto}
+.jump a{flex:none;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500}
+.jump a:hover{background:#1d273f0f}
+section{padding:54px var(--side) 70px;scroll-margin-top:60px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px;margin-bottom:22px}
+.head h2{font-size:clamp(30px,3.4vw,52px)}
+.head p{max-width:46em}
+.rec{background:var(--navy);color:#fff;border-radius:6px;padding:3px 10px;font-weight:500;font-size:16px;align-self:center}
+
+/* ההירו לדוגמה: אותו מבנה בשלושתן, רק הצבעים מתחלפים */
+.stage{container-type:inline-size;border-radius:20px;overflow:hidden;border:1px solid #1d273f22}
+.hero{background:var(--bg);color:var(--ink);padding:2.2cqw 3.4cqw 3.6cqw}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:2cqw;font-size:max(14px,1.15cqw);font-weight:500}
+.nav b{font-family:"Tel Aviv";letter-spacing:-.02em;line-height:.95;font-size:max(17px,1.5cqw)}
+.nav span.links{display:flex;gap:2cqw}
+.row{display:grid;grid-template-columns:1.12fr 1fr;gap:4cqw;align-items:center;padding-top:3cqw}
+.hero h3{font-size:6.1cqw;line-height:.86}
+.hero .lead{font-size:max(16px,1.45cqw);line-height:1.3;color:var(--muted);max-width:31em;margin:1.9cqw 0 2.2cqw}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:max(17px,1.5cqw);padding:.75em 1.5em;border-radius:99px}
+.ghost{display:inline-block;margin-inline-start:1.2em;font-weight:500;font-size:max(17px,1.4cqw);border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw}
+.card{background:var(--card);color:var(--navy);border-radius:1.4cqw;padding:1.7cqw;font-size:max(14px,1.15cqw);box-shadow:0 1.2cqw 3cqw -1.6cqw #0f162855}
+.card .big{font-size:4.6cqw;line-height:.9}
+.card.sum{grid-column:1/-1}
+.card.sum div{display:flex;justify-content:space-between;padding:.62em 0;border-top:1px solid #1d273f1f}
+.card.sum b{font-size:max(17px,1.6cqw);display:block;margin-bottom:.5em}
+.card.pop{background:var(--pop);color:var(--pop-ink)}
+.card.note{display:flex;flex-direction:column;justify-content:space-between;gap:1.2cqw}
+.card.note b{font-size:max(17px,1.55cqw);line-height:1.15}
+.bell{width:max(34px,3.2cqw);aspect-ratio:1;border-radius:50%;background:var(--dot);color:var(--night);display:grid;place-items:center}
+.bell svg{width:56%}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);background:var(--strip);color:var(--strip-ink)}
+.steps div{padding:1.8cqw 3.4cqw 2.1cqw;border-inline-start:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.steps div:first-child{border:0}
+.steps b{display:block;font-family:"Tel Aviv";font-size:max(21px,2.3cqw);letter-spacing:-.025em;line-height:1}
+.steps span{font-size:max(15px,1.15cqw)}
+@container (max-width:820px){
+ .nav span.links{display:none}.hero{padding:20px 22px 30px}.row{grid-template-columns:1fr;gap:28px;padding-top:30px}
+ .hero h3{font-size:11cqw}.hero .lead{margin:16px 0 20px}
+ .cards{gap:12px}.card{border-radius:14px;padding:16px}.card .big{font-size:11cqw}.card.note{gap:12px}
+ .steps{grid-template-columns:1fr 1fr}.steps div{padding:16px 22px}.steps div:nth-child(3){border:0}
+}
+
+.under{display:grid;grid-template-columns:1.5fr 1fr;gap:34px 56px;margin-top:26px}
+.mix{display:flex;height:118px;border-radius:12px;overflow:hidden;border:1px solid #1d273f22}
+.mix button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;min-width:104px;line-height:1.2;font-size:16px}
+.mix button:focus-visible{outline:3px solid var(--coral);outline-offset:-5px}
+.mix b{font-weight:700}.mix code{font:inherit;direction:ltr;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:8px 0;border-top:1px solid #1d273f1f}tr:first-child td{border:0}
+td:last-child{text-align:left;font-weight:700;white-space:nowrap}
+.s{display:inline-block;padding:3px 12px;border-radius:6px;font-weight:500}
+.toast{position:fixed;bottom:22px;inset-inline-start:22px;background:var(--night);color:#fff;border-radius:8px;padding:10px 16px;opacity:0;transition:opacity .15s;pointer-events:none}
+.toast.on{opacity:1}
+footer{padding:26px var(--side) 60px;border-top:1px solid #1d273f22}
+@media(max-width:820px){.under{grid-template-columns:1fr}.mix{height:auto;flex-direction:column}.mix button{width:auto!important;flex-direction:row;justify-content:space-between;align-items:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* דף הבית לדוגמה: כל אזור בהיר או כהה */
+.zone{position:relative;background:var(--bg);color:var(--ink);transition:background .25s,color .25s}
+.zone .hero{padding-bottom:5cqw}
+.zin{padding:5.6cqw 3.4cqw}
+.zin h3{font-size:4.4cqw;line-height:.9}
+.zin p{font-size:max(16px,1.4cqw);line-height:1.3;color:var(--muted);max-width:32em;margin-top:1.4cqw}
+.zin .btn{margin-top:2cqw}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;align-items:center}
+.split .card.sum{grid-column:auto}
+.num{font-size:13cqw!important;line-height:.8!important}
+.g{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1.2cqw;margin-top:3cqw}
+.g .card b{display:block;font-family:"Tel Aviv";font-size:max(20px,2.1cqw);letter-spacing:-.025em;line-height:1;margin-bottom:.35em}
+.pic{aspect-ratio:1;border-radius:.9cqw;background:#E6E6E6;margin-bottom:1.2cqw}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3cqw;font-size:max(15px,1.2cqw)}
+.foot b{display:block;margin-bottom:.4em}
+.flip{position:absolute;top:12px;inset-inline-end:12px;z-index:2;font:500 15px Ploni,sans-serif;color:var(--navy);background:#fff;border:1px solid #1d273f40;border-radius:8px;padding:7px 12px;cursor:pointer}
+.flip:hover{background:var(--navy);color:#fff}
+.back{font:500 16px Ploni,sans-serif;color:var(--navy);background:none;border:1px solid #1d273f40;border-radius:8px;padding:7px 14px;cursor:pointer}.back:hover{background:#1d273f0f}.back[hidden]{display:none}
+.zone:first-child .flip{top:auto;bottom:12px}
+@container (max-width:820px){
+ .zin{padding:68px 22px 40px}.zin h3{font-size:9.5cqw}.zin p{margin-top:14px}.zin .btn{margin-top:20px}
+ .split{grid-template-columns:1fr;gap:26px}.num{font-size:17cqw!important}
+ .g{grid-template-columns:repeat(min(var(--n),2),1fr);gap:12px;margin-top:22px}.g.one{grid-template-columns:1fr}
+ .pic{border-radius:8px;margin-bottom:10px}.foot{grid-template-columns:1fr 1fr;gap:24px}.zone .hero{padding-bottom:66px}
+}
+
+/* סולם הטקסט: הדוגמאות בטבלה בגודל אמיתי, מחשב או טלפון לפי המסך */
+.scale{border:1px solid #1d273f22;border-radius:20px;padding:6px clamp(18px,3vw,48px) 26px}
+.sr{display:grid;grid-template-columns:190px 1fr 250px;gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid #1d273f22}
+.sr h3{font-size:26px}.sr h3+p,.sr .spec{font-size:16px;color:#596071;margin-top:6px}
+.sm{font-size:var(--f);line-height:var(--lh);letter-spacing:var(--ls);font-family:var(--ff);font-weight:var(--fw);min-width:0;max-width:var(--w)}
+.sm.bt{background:var(--navy);color:#fff;border-radius:32px;padding:.6em 1.6em;justify-self:start}
+.ed{display:grid;gap:10px}
+.ed label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;font-weight:600;color:#596071}
+.ed span{display:flex;align-items:center;gap:6px}
+.ed input{width:84px;font:700 18px Ploni,sans-serif;color:var(--navy);padding:7px 10px;border-radius:8px;border:2px solid #DCE0E7;background:#fff;direction:ltr;text-align:center}
+.ed input:focus{border-color:var(--navy);outline:none}.ed input[aria-invalid=true]{border-color:var(--coral)}
+.save{position:sticky;bottom:16px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 2px #DCE0E7,0 10px 30px -16px #0f162866}
+.save button{font:600 18px/1 Ploni,sans-serif;border-radius:30px;padding:13px 26px;cursor:pointer;border:2px solid var(--navy);background:var(--navy);color:#fff}
+.save button.alt{background:#fff;color:var(--navy)}
+.save button:disabled{opacity:.35;cursor:default}
+#ty-st{font-weight:600}#ty-st.ok{color:#1E7D69}#ty-st.bad{color:#B3262F}
+.sr.dirty h3::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-inline-start:10px;vertical-align:middle}
+.rule{border-top:1px solid var(--navy);margin-top:-1px;padding-top:24px;font-weight:700}
+#type h3.sub{font-size:clamp(26px,2.6vw,40px);margin:54px 0 16px}
+/* התצוגה המוקטנת: 1920 פיקסלים = 100cqw, ובטלפון 390 */
+.see{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:start}
+.see .stage{min-width:0}
+.ty{--f0:var(--d0);--f1:var(--d1);--f2:var(--d2);--f3:var(--d3);--f4:var(--d4);--f5:var(--d6);background:#F1F1F1;color:var(--navy);padding:2cqw 4cqw 5cqw}
+.ty .nav,.ty .nav b{font-size:max(11px,var(--f5))}
+.ty .h{font-family:"Tel Aviv";font-weight:700;text-wrap:balance}
+.ty .h0{font-size:var(--f0);line-height:var(--lh-huge);letter-spacing:var(--ls-huge)}.ty .h1{font-size:var(--f1);line-height:var(--lh-giant);letter-spacing:var(--ls-giant)}.ty .h2{font-size:var(--f2);line-height:var(--lh-title);letter-spacing:var(--ls-title)}
+.ty .h3,.ty .card b{font-family:"Tel Aviv";font-weight:700;font-size:var(--f3);line-height:var(--lh-sub);letter-spacing:var(--ls-sub)}
+.ty .t4{font-size:var(--f4);font-weight:500;line-height:var(--lh-text);letter-spacing:var(--ls-text);color:#596071;max-width:30em}
+.ty .card{--card:#fff;font-size:var(--f4);font-weight:500;line-height:var(--lh-text);letter-spacing:var(--ls-text)}
+.ty .card.sum{grid-column:auto}.ty .nb{white-space:nowrap}
+.ty .btn{font-size:var(--f4);font-weight:600;line-height:var(--lh-btn);letter-spacing:var(--ls-btn);background:var(--navy);color:#fff}
+.ty .t5{font-size:var(--f5);line-height:var(--lh-tiny);letter-spacing:var(--ls-tiny)}
+.ty .top2{display:grid;grid-template-columns:1.3fr 1fr;gap:4cqw;align-items:center;padding:5cqw 0 6cqw}
+.ty .say{display:flex;flex-direction:column;gap:1.8cqw;align-items:start}
+.ty .band{background:var(--navy);color:#fff;margin-inline:-4cqw;padding:5cqw 4cqw;display:grid;gap:.6cqw}
+.ty .next{display:grid;gap:1.4cqw;padding-top:5cqw}
+.ty .g{margin-top:1.4cqw}.ty .g .card b{margin-bottom:.45em}
+.phone{container-type:inline-size;border:1px solid #1d273f33;border-radius:26px;overflow:hidden}
+@container (max-width:820px){
+ .ty{padding:5cqw 5cqw 9cqw;--f0:var(--m0);--f1:var(--m1);--f2:var(--m2);--f3:var(--m3);--f4:var(--m4);--f5:var(--m6)}
+ .ty .top2{grid-template-columns:1fr;gap:8cqw;padding:10cqw 0}.ty .say{gap:5cqw}
+ .ty .band{margin-inline:-5cqw;padding:11cqw 5cqw;gap:2cqw}.ty .next{gap:4cqw;padding-top:11cqw}
+ .ty .g{grid-template-columns:1fr;gap:3cqw}.ty .card{padding:5cqw;border-radius:3.6cqw}
+}
+@media(max-width:1100px){.sr{grid-template-columns:150px 1fr;gap:18px 24px}.ed{grid-column:2;grid-template-columns:repeat(2,minmax(0,250px))}}
+@media(max-width:820px){.sr{grid-template-columns:1fr;gap:14px}.ed{grid-column:auto;grid-template-columns:1fr}.see{grid-template-columns:1fr}.phone{display:none}}
+
+/* כללי פינות, מסגרת וצל. המקור: brand.md. לשנות כאן את הערכים, והדוגמאות מתעדכנות */
+:root{--radius:12px;--line:2px solid #DCE0E7;--lift:0 8px 24px #0f16281a;--bar:#CDD2DC;--flat:#E3E6EC}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(270px,30%)),1fr));gap:36px 30px}
+.rules figure{margin:0}.rules h3{font-size:26px;margin:18px 0 8px}.rules p{font-size:18px;color:#596071;max-width:24em}
+.rb{height:190px;border-radius:var(--radius);background:#F8F8F8;display:grid;place-items:center}
+.rb i{display:block;width:170px;height:92px;border-radius:var(--radius)}
+.rb .bars{height:auto;border-radius:0}.rb .bars u{display:block;height:12px;background:var(--bar)}.rb .bars u+u{width:62%;margin-top:12px}
+.rb .line{background:#fff;border:var(--line)}.rb .flat{background:var(--flat)}.rb .lift{background:#fff;border:var(--line);box-shadow:var(--lift);transform:rotate(-3deg)}
+.rb .pill{height:60px;border-radius:99px;background:var(--navy)}.rb .navy{background:var(--navy)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header class="top"><h1>מערכת העיצוב</h1>
+<p>סולם הטקסט שנבחר, אחריו הוויז'ואלים ואז הצבעים: אפור שקט הוא הפלטה של האתר, וכחול עמוק נכנס באזורים שבוחרים. כאן רואים אותם יחד לאורך דף הבית. לחיצה על צבע בפלטות שלמטה מעתיקה את הקוד שלו.</p></header>
+<nav class="jump" aria-label="הפלטות"></nav>
+<main id="main"></main>
+<footer>העמוד כאן הוא דוגמה לטקסטים ולצבעים, לא העיצוב הסופי. המספרים להמחשה, ו-50,000 עוד מחכה לאישור הלקוח. במקום הלוגו כתוב כאן רק השם.</footer>
+<div class="toast" role="status"></div>
+<script src="dashboard.js"></script><script src="visuals.js"></script><script src="spacing.js"></script>
+<script>
+const N='#1D273F',K='#0F1628',C='#F04F52',T='#30BA9D',W='#FFFFFF';
+const P=[
+ {id:'a',n:'הפלטה הראשית: אפור שקט',tag:'נבחר',d:'רקע אפור בהיר וכרטיסים לבנים. כפתור בכחול עמוק, וכרטיס אחד שלם בקורל שמושך את העין.',
+  v:{bg:'#F1F1F1',ink:N,muted:'#596071',card:W,btn:N,'btn-ink':W,pop:C,'pop-ink':K,dot:T,strip:W,'strip-ink':N},
+  mix:[['#F1F1F1','רקע',48],[W,'כרטיסים',16],[N,'טקסט וכפתור',22],[C,'הדגשה',8],[T,'הצלחה',6]]},
+ {id:'c',n:'האזור הכהה: כחול עמוק',tag:'לאזורים נבחרים',d:'רקע כחול עמוק, וכרטיסים לבנים שזוהרים עליו. הכפתור הופך לקורל, כדי שימשיכו לראות אותו.',
+  v:{bg:N,ink:W,muted:'#C8CCD6',card:W,btn:C,'btn-ink':K,pop:T,'pop-ink':K,dot:C,strip:K,'strip-ink':W},
+  mix:[[N,'רקע',50],[W,'טקסט וכרטיסים',24],[K,'רקע משני',10],[C,'כפתור',8],[T,'הדגשה',8]]}];
+const lum=h=>{const a=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+const cr=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+const on=h=>cr(h,W)>4.5?W:K;
+const hero=`<div class="hero"><div class="nav"><b>המכירה<br>לקהילה</b><span class="links"><span>המכירה לקהילה</span><span>עוברים לקניה חכמה</span><span>השאלות שלכם</span><span>נקודת איסוף קרובה</span></span><span>כניסה</span></div>
+<div class="row"><div><h3>קונים חכם,<br>קונים נכון</h3><p class="lead">המכירה לקהילה מאחדת את כוח הקניה של אלפי בתי אב. ככה אתם מקבלים בכל שבוע מוצרים איכותיים במחיר שעד היום קיבלו רק הרשתות הגדולות.</p><span class="btn">כאן מצטרפים</span><span class="ghost">איך זה עובד</span></div>
+<div class="cards"><div class="card sum"><b>סיכום ההזמנה</b><div><span>מוצרים בסל</span><span>14</span></div><div><span>נקודת איסוף</span><span>הקרובה לבית</span></div><div><span>תשלום</span><span>שולם מראש</span></div></div>
+<div class="card pop"><div class="big">14</div>מוצרים חדשים השבוע</div>
+<div class="card note"><span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 20.5h4"/></svg></span><b>ההזמנה שלך מחכה לך</b></div></div></div></div>
+<div class="steps"><div><b>נרשמים</b><span>פעם אחת</span></div><div><b>מזמינים</b><span>באתר, בטלפון או במייל</span></div><div><b>משלמים</b><span>מראש, באשראי</span></div><div><b>אוספים</b><span>ליד הבית</span></div></div>`;
+const card=(t,x)=>`<div class="card"><b>${t}</b>${x}</div>`;
+const Z=[
+ ['הירו',0,hero.split('<div class="steps">')[0]],
+ ['מי אנחנו',0,`<div class="zin split"><div><h3>ברוכים הבאים למערכת הקניה השיתופית</h3><p>קונים יחד כמו רשת גדולה, וההפרש עובר אליכם. בכל שבוע ההזמנה שלכם מצטרפת לאלפי הזמנות אחרות, ויחד אנחנו מקבלים מחיר של רשת גדולה.</p><span class="btn">כניסה למכירה השבועית</span></div><div class="card sum"><b>המכירה השבועית</b><div><span>נפתחת</span><span>רביעי בערב</span></div><div><span>נסגרת</span><span>ראשון, 09:00</span></div></div></div>`],
+ ['הוכחה מספרית',1,'<div class="zin"><h3 class="num"><bdi dir="ltr">50,000+</bdi></h3><p>בתי אב בחרו לקנות חכם</p></div>'],
+ ['איך זה עובד',0,`<div class="zin"><h3>קונים נוח, חכם ומשתלם</h3><div class="g" style="--n:4">${card('נרשמים','פעם אחת')+card('מזמינים','באתר, בטלפון או במייל')+card('משלמים','מראש, באשראי')+card('אוספים','ליד הבית')}</div></div>`],
+ ['איך מזמינים',0,`<div class="zin"><h3>איך שנוח לכם</h3><div class="g one" style="--n:3">${card('באתר','sales.org.il')+card('בטלפון','077-317-1800')+card('במייל','register@sales.org.il')}</div></div>`],
+ ['מבצעים',0,`<div class="zin"><h3>במבצע השבוע</h3><div class="g" style="--n:4">${'<div class="card"><div class="pic"></div>תמונת מוצר</div>'.repeat(4)}</div></div>`],
+ ['פוטר',1,'<div class="zin foot"><div><h3>קונים חכם,<br>קונים נכון</h3><span class="btn">כאן מצטרפים</span></div><div><b>המכירה לקהילה</b>תחנות איסוף<br>שאלות ותשובות<br>מי אנחנו</div><div><b>הזמנות בטלפון</b>077-317-1800</div><div><b>הזמנות במייל</b>register@sales.org.il</div></div>']];
+// הסולם שדינה בחרה בפיגמה. המקור: brand.md, "גדלים"
+const A='"Tel Aviv"',O='Ploni';
+// גודל רציף: טלפון ב-375, מחשב ב-1920, וקו ישר ביניהם
+const fl=(d,m)=>{const k=(d-m)/1545;return`clamp(${m}px,${+(m-k*375).toFixed(2)}px + ${+(k*100).toFixed(3)}vw,${d}px)`};
+const L=[
+ {k:'huge',n:'ענק מאד',u:'חריגות בלבד: 50,000',d:120,m:64,ff:A,fw:700,fn:'Tel Aviv Bold',lh:1,ls:-.03,t:'50,000<br>בתי אב'},
+ {k:'giant',n:'ענק',u:'כותרת ההירו',d:74,m:40,ff:A,fw:700,fn:'Tel Aviv Bold',lh:1,ls:-.03,t:'קונים חכם,<br>קונים נכון'},
+ {k:'title',n:'כותרת',u:'כותרת של אזור',d:50,m:32,ff:A,fw:700,fn:'Tel Aviv Bold',lh:1,ls:-.03,t:'קונים נוח, חכם<br>ומשתלם יותר'},
+ {k:'sub',n:'משנה',u:'כותרת של כרטיס',d:28,m:22,ff:A,fw:700,fn:'Tel Aviv Bold',lh:1,ls:.01,t:'ההזמנה שלך מחכה לך<br>בנקודת האיסוף הקרובה'},
+ {k:'text',n:'טקסט',u:'פסקאות ותיאורים',d:22,m:17,ff:O,fw:500,fn:'Ploni Medium',lh:1.1,ls:0,w:'31em',t:'המכירה לקהילה מאחדת את כוח הקניה של אלפי בתי אב. ככה אתם מקבלים בכל שבוע מוצרים איכותיים במחיר שעד היום קיבלו רק הרשתות הגדולות.'},
+ {k:'btn',n:'כפתור',u:'כפתורים ותוויות',d:22,m:17,ff:O,fw:600,fn:'Ploni DemiBold',lh:1.1,ls:0,w:'12em',t:'כאן מצטרפים למכירה השבועית הקרובה'},
+ {k:'tiny',n:'פצפון',u:'הערות, שעות ותאריכים',d:16,m:13,ff:O,fw:400,fn:'Ploni Regular',lh:1.2,ls:0,w:'34em',t:'פתוח מרביעי בערב עד ראשון ב-09:00. הזמנה שמגיעה אחרי הסגירה עוברת לשבוע הבא, ונקודת האיסוף שולחת הודעה כשהכל מוכן לאיסוף.'}];
+const ty=()=>{const nav=hero.slice(hero.indexOf('<div class="nav">'),hero.indexOf('<div class="row">')),c=(t,x)=>`<div class="card"><b>${t}</b>${x}</div>`;
+ return `<div class="ty" style="${L.map((l,i)=>`--d${i}:${+(l.d/19.2).toFixed(3)}cqw;--m${i}:${+(l.m/3.9).toFixed(3)}cqw`).join(';')}">${nav}
+ <div class="top2"><div class="say"><p class="h h1">המכירה לקהילה<br><span class="nb">קונים חכם,</span> <span class="nb">קונים נכון</span></p><p class="t4">המכירה לקהילה מאחדת את כוח הקניה של אלפי בתי אב. ככה אתם מקבלים בכל שבוע מוצרים איכותיים במחיר שעד היום קיבלו רק הרשתות הגדולות.</p><span class="btn">כאן מצטרפים</span></div>
+ <div class="card sum"><b>סיכום קנייה</b><div><span>מוצרים בסל</span><span>14</span></div><div><span>נקודת איסוף</span><span>הקרובה לבית</span></div><div><span>תשלום</span><span>שולם מראש</span></div></div></div>
+ <div class="band"><p class="h h0">50,000</p><p class="h h2">בתי אב בחרו לקנות לכם</p></div>
+ <div class="next"><p class="h h2">קונים נוח, חכם ומשתלם</p><p class="t4">ארבעה צעדים, וההזמנה מחכה לך ליד הבית.</p><div class="g" style="--n:4">${c('נרשמים','פעם אחת, וזהו')+c('מזמינים','באתר, בטלפון או במייל')+c('משלמים','מראש, בכרטיס אשראי')+c('אוספים','בנקודת האיסוף הקרובה לבית')}</div><p class="t5">פתוח מרביעי בערב עד ראשון ב-09:00</p></div></div>`};
+const typeHTML=`<section id="type" style="${L.map(l=>`--lh-${l.k}:${l.lh};--ls-${l.k}:${l.ls}em`).join(';')}"><div class="head"><h2>הגדרות טקסט</h2><span class="rec">נבחר</span><p>פסקה של שתי שורות מכל גודל, בגודל האמיתי שלה.</p></div>
+<div class="scale">${L.map(l=>`<div class="sr" data-k="${l.k}"><div><h3>${l.n}</h3><p>${l.u}</p><p class="spec">${l.fn} · <bdi dir="ltr">${l.d} → ${l.m}</bdi></p></div><p class="sm${l.k=='btn'?' bt':''}" style='--f:${fl(l.d,l.m)};--lh:var(--lh-${l.k});--ls:var(--ls-${l.k});--ff:${l.ff};--fw:${l.fw};--w:${l.w||'none'}'>${l.t}</p><div class="ed"><label>מרווח שורות<span><input type="number" step="5" min="50" max="300" data-f="lh" aria-label="מרווח שורות, ${l.n}, באחוזים">%</span></label><label>מרווח אותיות<span><input type="number" step=".5" min="-30" max="50" data-f="ls" aria-label="מרווח אותיות, ${l.n}, באחוזים">%</span></label></div></div>`).join('')}<div class="save"><button id="ty-save" type="button" disabled>שמירת שינויים</button><button id="ty-undo" class="alt" type="button" disabled>ביטול השינויים</button><span id="ty-st" role="status"></span></div><p class="rule">הענק מוביל, והטקסט מסביר. ככל שהפער ביניהם גדול יותר, הכותרת חזקה יותר.</p></div>
+<h3 class="sub">כך זה נראה יחד</h3><div class="see"><div class="stage">${ty()}</div><div class="phone">${ty()}</div></div></section>`;
+const RU=[['bars','שורות אפורות: ישרות','שורות שמחליפות טקסט. כולן בגוון אחד, #CDD2DC.','<u></u><u></u>'],
+ ['navy','פינות: 12','כל כרטיס, שורת מוצר, תמונה ותווית. אותו עיגול בכל האתר.'],
+ ['pill','עגול מלא','רק כפתורים, עיגולי פלוס ומספרים.'],
+ ['line','משטח לבן: מסגרת 2','מסגרת אפורה דקה, #DCE0E7, במקום צל.'],
+ ['flat','משטח אפור או צבעוני','בלי מסגרת ובלי צל. הצבע מספיק.'],
+ ['lift','מרחף: מסגרת וצל','רק אלמנט שזז באוויר, אחד בכל קומפוזיציה. צל 0 / 8 / 24, שקיפות 10%.']];
+const rulesHTML=`<section id="rules"><div class="head"><h2>פינות, מסגרת וצל</h2><span class="rec">נבחר</span><p>הכללים לכל כרטיס ואלמנט.</p></div><div class="rules">${RU.map(([k,t,d,x])=>`<figure><div class="rb" aria-hidden="true"><i class="${k}">${x||''}</i></div><figcaption><h3>${t}</h3><p>${d}</p></figcaption></figure>`).join('')}</div></section>`;
+let sizes; // הבחירה הישנה מהלוח הקודם. נשמרת בקובץ כמו שהיא
+const vars=v=>Object.entries(v).map(([k,x])=>`--${k}:${x}`).join(';');
+document.querySelector('.jump').innerHTML='<a href="../home/">דף הבית, אופציה א\'</a><a href="#type">טקסטים</a><a href="#space">ריווחים</a><a href="#rules">פינות וצל</a><a href="#vis">ויז\'ואלים</a><a href="#parts">אלמנטים</a><a href="#dash">דשבורד הלקוח</a><a href="#mix">השילוב בדף הבית</a>'+P.map(p=>`<a href="#${p.id}">${p.n}</a>`).join('');
+document.querySelector('main').innerHTML=typeHTML+spaceHTML+rulesHTML+visualsHTML+`<section id="mix"><div class="head"><h2>השילוב בדף הבית</h2><p><span id="now" role="status"></span></p><button class="back" type="button">לחזור להצעה</button></div><div class="stage">${Z.map(([n,d,h])=>`<div class="zone" data-n="${n}" data-d="${d}"><button class="flip" type="button"></button>${h}</div>`).join('')}</div></section>`+P.map(p=>{const v=p.v,rows=[['טקסט על הרקע',v.ink,v.bg],['טקסט משני',v.muted,v.bg],['הכפתור',v['btn-ink'],v.btn],['הכרטיס הצבעוני',v['pop-ink'],v.pop]];
+ return `<section id="${p.id}"><div class="head"><h2>${p.n}</h2><span class="rec">${p.tag}</span><p>${p.d}</p></div>
+ <div class="stage" style="${Object.entries(v).map(([k,x])=>`--${k}:${x}`).join(';')}">${hero}</div>
+ <div class="under"><div class="mix">${p.mix.map(([h,n,w])=>`<button data-h="${h}" style="width:${w}%;background:${h};color:${on(h)}" aria-label="העתקת ${n} ${h}"><b>${n}</b><code>${h}</code></button>`).join('')}</div>
+ <table>${rows.map(([n,f,b])=>{const r=cr(f,b);return`<tr><td><span class="s" style="background:${b};color:${f}">${n}</span></td><td>${r.toFixed(1)} ${r>=4.5?'✓ קריא':'✗ לא קריא'}</td></tr>`}).join('')}</table></div></section>`}).join('');
+const paint=()=>{const z=[...document.querySelectorAll('.zone')];z.forEach(e=>{const d=e.dataset.d==='1';e.style.cssText=vars(P[d?1:0].v);e.querySelector('.flip').textContent=e.dataset.n+(d?': להפוך לבהיר':': להפוך לכהה')});
+ const k=z.filter(e=>e.dataset.d==='1').map(e=>e.dataset.n);document.querySelector('#now').textContent=k.length?'כהים עכשיו: '+k.join(', ')+'.':'עכשיו אין אזור כהה.'
+ document.querySelector('.back').hidden=z.every((e,i)=>+e.dataset.d===Z[i][1])};paint();
+const zs=[...document.querySelectorAll('.zone')];
+fetch('choices.json').then(r=>r.json()).then(c=>{sizes=c.sizes;if(c.dark){zs.forEach(e=>e.dataset.d=c.dark.includes(e.dataset.n)?1:0);paint()}}).catch(()=>{});
+const keep=async()=>{try{const r=await fetch('/choices',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dark:zs.filter(e=>e.dataset.d==='1').map(e=>e.dataset.n),sizes})});if(!r.ok)throw 0}catch{document.querySelector('#now').textContent+=' השינוי לא נשמר, כי השרת לא פועל.'}};
+document.querySelector('.back').addEventListener('click',()=>{zs.forEach((e,i)=>e.dataset.d=Z[i][1]);paint();keep()});
+document.querySelector('#mix').addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;const z=b.parentElement;z.dataset.d=z.dataset.d==='1'?0:1;paint();keep()});
+visualsStart();dashStart();spaceStart();
+// מרווח שורות ואותיות: קוראים מ-tokens.css, מראים באחוזים כמו בפיגמה, ושומרים חזרה לשם
+(()=>{const sec=document.getElementById('type'),st=document.getElementById('ty-st'),sv=document.getElementById('ty-save'),un=document.getElementById('ty-undo');
+ const saved={},now={};let can=false; // saved = מה שבקובץ, now = מה שרואים
+ const get=(css,k,f)=>{const m=css.match(new RegExp('--'+f+'-'+k+':\\s*(-?[\\d.]+)'));return m?+m[1]:null};
+ const row=k=>sec.querySelector(`.sr[data-k="${k}"]`),name=k=>row(k).querySelector('h3').textContent;
+ const show=(k,lh,ls)=>{now[k]=[lh,ls];[sec,...document.querySelectorAll('.d-grid')].forEach(e=>{e.style.setProperty('--lh-'+k,lh);e.style.setProperty('--ls-'+k,ls+'em')})};
+ const put=k=>{const r=row(k),[lh,ls]=now[k];r.querySelector('[data-f=lh]').value=+(lh*100).toFixed(1);r.querySelector('[data-f=ls]').value=+(ls*100).toFixed(2);r.querySelectorAll('input').forEach(i=>i.removeAttribute('aria-invalid'))};
+ const say=(t,c='')=>{st.textContent=t;st.className=c};
+ const dirty=()=>L.map(l=>l.k).filter(k=>now[k]&&saved[k]&&(Math.abs(now[k][0]-saved[k][0])>1e-6||Math.abs(now[k][1]-saved[k][1])>1e-6));
+ const mark=()=>{const d=dirty();L.forEach(l=>row(l.k).classList.toggle('dirty',d.includes(l.k)));sv.disabled=!can||!d.length;un.disabled=!d.length;
+  if(d.length)say(can?(d.length==1?'שינוי אחד לא נשמר: ':d.length+' שינויים לא נשמרו: ')+d.map(name).join(', '):'השרת הזה לא יודע לשמור הגדרות טקסט. צריך להפעיל אותו מחדש.',can?'':'bad');return d};
+ const read=async()=>{const css=await (await fetch('tokens.css',{cache:'no-store'})).text();L.forEach(l=>{const lh=get(css,l.k,'lh'),ls=get(css,l.k,'ls');saved[l.k]=[lh??l.lh,ls??l.ls]});};
+ (async()=>{try{await read();L.forEach(l=>{show(l.k,...saved[l.k]);put(l.k)})}catch{L.forEach(l=>{saved[l.k]=[l.lh,l.ls];show(l.k,l.lh,l.ls);put(l.k)});say('לא הצלחתי לקרוא את tokens.css. השרת פועל?','bad')}
+  try{can=(await fetch('/type',{cache:'no-store'})).status==204}catch{}
+  if(!can)say('השרת הזה לא יודע לשמור הגדרות טקסט. צריך להפעיל אותו מחדש.','bad');mark()})();
+ sec.addEventListener('input',e=>{const i=e.target.closest('.ed input');if(!i)return;const r=i.closest('.sr'),k=r.dataset.k,a=r.querySelector('[data-f=lh]'),b=r.querySelector('[data-f=ls]');
+  const lh=+a.value/100,ls=+b.value/100,ok=a.value!==''&&b.value!==''&&lh>=.5&&lh<=3&&ls>=-.3&&ls<=.5;i.setAttribute('aria-invalid',!ok);if(!ok)return;show(k,lh,ls);if(!mark().length)say('')});
+ un.addEventListener('click',()=>{dirty().forEach(k=>{show(k,...saved[k]);put(k)});mark();say('השינויים בוטלו. חזרתי למה ששמור.')});
+ sv.addEventListener('click',async()=>{const d=dirty();if(!d.length)return;sv.disabled=true;say('שומר...');
+  try{for(const k of d){const q=await fetch('/type',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:k,lh:now[k][0],ls:now[k][1]})});if(!q.ok)throw 0}
+   await read();const left=mark();if(left.length)throw 0; // בודקים בקובץ עצמו שהערכים נכתבו
+   say('נשמר ב-'+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+': '+d.map(name).join(', ')+'. דף הבית מתעדכן ברענון.','ok')}
+  catch{mark();say('לא נשמר. השרת פועל?','bad')}});
+ addEventListener('beforeunload',e=>{if(dirty().length)e.preventDefault()});
+})();
+const t=document.querySelector('.toast');let tm;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-h]');if(!b)return;let m='הועתק: '+b.dataset.h;try{await navigator.clipboard.writeText(b.dataset.h)}catch{m='הקוד: '+b.dataset.h}t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1600)});
+</script>
+<style>.save,#ty-st,#sz-st,.inh,.flip,.back{display:none!important}.ed input,.sz-cards input{pointer-events:none}</style>
+<script>for(const t of ['beforeinput','keydown'])document.addEventListener(t,e=>{if(e.target.matches?.('input[type=number]')&&e.key!=='Tab'){e.preventDefault();e.stopPropagation()}},true)</script>
+</body></html>

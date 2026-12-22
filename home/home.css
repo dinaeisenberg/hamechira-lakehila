@@ -1,0 +1,309 @@
+@font-face{font-family:"Tel Aviv";src:url("../fonts/tel aviv/web/telaviv-brutalistbold.woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Ploni;src:url(../fonts/ploni/web/ploni-regular-aaa.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Ploni;src:url(../fonts/ploni/web/ploni-medium-aaa.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Ploni;src:url(../fonts/ploni/web/ploni-demibold-aaa.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Ploni;src:url(../fonts/ploni/web/ploni-bold-aaa.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px)}
+body{font:500 var(--text)/var(--lh-text) Ploni,sans-serif;letter-spacing:var(--ls-text);color:var(--navy);background:var(--bg);overflow-x:clip}
+.wrap{max-width:1920px;margin-inline:auto;padding-inline:var(--side)}
+h1,h2,.huge,.no{font-family:"Tel Aviv",sans-serif;font-weight:700;line-height:1;letter-spacing:-.03em}
+h1{font-size:var(--giant);line-height:var(--lh-giant);letter-spacing:var(--ls-giant)}h2{font-size:var(--title);line-height:var(--lh-title);letter-spacing:var(--ls-title);text-wrap:balance}
+h3{font:700 var(--sub)/var(--lh-sub) "Tel Aviv",sans-serif;letter-spacing:var(--ls-sub)}
+a{color:inherit;text-decoration:none}ul,ol{list-style:none;padding:0}figure{margin:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:4px;border-radius:8px}footer :focus-visible{outline-color:var(--mint)}
+.skip{position:fixed;top:-80px;right:16px;background:var(--navy);color:#fff;padding:14px 22px;z-index:50;border-radius:12px}.skip:focus{top:12px}
+.btn{line-height:var(--lh-btn);letter-spacing:var(--ls-btn);display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:10px 38px 12px;border-radius:32px;background:var(--navy);color:#fff;font-weight:600;border:3px solid var(--navy);transition:background .25s,color .25s,border-color .25s}
+
+.btn.sm{min-height:50px;padding:6px 26px 8px}.btn.line{background:none;color:var(--navy)}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:6%;margin-bottom:56px}.head>div{max-width:30em}.head>div .btn{margin-top:26px}.head h2{max-width:13em}.head>p{color:var(--soft)}
+.fit{position:relative}.fit>.board{position:absolute;left:0;top:0;transform-origin:0 0;direction:rtl}
+
+.top{position:sticky;top:0;z-index:20;background:var(--bg)}
+.top .wrap{height:var(--top);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font:700 2rem/1 "Tel Aviv",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.top nav{display:flex;gap:clamp(20px,2.6vw,48px)}.top nav a,.txt{padding:12px 0;white-space:nowrap;border-bottom:3px solid transparent;transition:border-color .2s}
+.acts{display:flex;align-items:center;gap:26px}
+
+.hero{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:3%;height:calc(100svh - var(--top))}
+.hero h1{white-space:normal}.hero .say p{margin:30px 0 36px;max-width:25em}
+.hero .fit{height:100%;max-height:820px}
+
+.who{padding-top:var(--gap)}
+#app{aspect-ratio:1500/720}
+.proof{background:var(--navy);color:#fff;margin-top:var(--gap);padding-block:clamp(90px,8vw,150px)}
+.proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.huge{font-size:var(--huge);line-height:var(--lh-huge);letter-spacing:var(--ls-huge);direction:ltr;text-align:right;color:var(--mint);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.homes{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,.9vw,16px)}
+.homes svg{display:block;width:100%;fill:#fff;opacity:.14;transition:opacity .4s,fill .4s;transition-delay:calc(var(--k)*28ms)}
+.homes.on svg{opacity:1}.homes.on svg.m{fill:var(--coral)}
+figcaption{font-size:var(--tiny);color:#C8CCD6;margin-top:22px;line-height:var(--lh-tiny);letter-spacing:var(--ls-tiny)}
+
+.how{padding-top:var(--gap)}
+.stack li{position:sticky;top:calc(var(--top) + 14px + var(--i)*22px);margin-bottom:30px}
+.stack article{height:min(590px,calc(100svh - var(--top) - 110px));min-height:430px;display:grid;grid-template-columns:1fr 1fr;border-radius:52px;overflow:hidden;background:#fff;transform-origin:50% 0;box-shadow:0 24px 60px -40px #0f162866}
+.step{position:relative;padding:0 6% 48px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.no{align-self:flex-start;margin:0 -.1em -.055em 0;font-size:clamp(250px,29vw,560px);line-height:.56;white-space:nowrap;color:#ECEDF0;direction:ltr}
+.step h3{position:relative;font-size:var(--title);letter-spacing:-.03em;margin-bottom:16px}.step p{position:relative;max-width:21em;min-height:3.3em}
+.view{position:relative;background:var(--c);display:grid;place-items:center;overflow:hidden}
+.view .fit{height:100%;width:100%}.view em{position:absolute;z-index:2;top:34px;left:34px;font:600 var(--tiny)/1 Ploni,sans-serif;background:#fff;border-radius:20px;padding:9px 15px 10px}
+.meter .v-tag{background:#fff}
+.two{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px}
+
+.ways{padding-top:var(--gap);text-align:center}
+.ways ul{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px}
+.ways li a{display:inline-grid;justify-items:center;gap:8px}
+.ways i{width:190px;height:190px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:16px;box-shadow:0 26px 50px -30px #0f162866;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.ways i svg{width:84px;height:78px}
+.ways b{font:700 var(--sub)/1 "Tel Aviv",sans-serif}
+.join{margin-top:26px}.join .lines{display:block;width:100%;height:130px;overflow:visible;fill:none}
+.join .ln{stroke:#C8CCD6}.join .dot{stroke:var(--coral);stroke-linecap:round}.join .lines path{stroke-width:4;vector-effect:non-scaling-stroke}
+.cart{width:170px;height:170px;margin:-4px auto 0;border-radius:50%;background:var(--coral);color:var(--navy);padding:42px}
+
+.deals{padding-top:var(--gap);padding-bottom:var(--gap)}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px}
+.item{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);padding:24px;min-height:370px}
+.item .pic{flex:1;display:grid;place-items:center;min-height:0}.item .pic svg{height:210px;transition:transform .5s cubic-bezier(.16,1,.3,1);overflow:visible;filter:drop-shadow(0 14px 10px #0f162826)}
+
+.item h3{font-size:1.5rem;margin-top:16px}.item .u{font-size:var(--tiny);color:var(--soft);margin:6px 0 12px;line-height:var(--lh-tiny);letter-spacing:var(--ls-tiny)}
+.item .p{display:flex;align-items:baseline;gap:12px}.item .p b{font:700 2.125rem/1 "Tel Aviv",sans-serif;letter-spacing:-.03em;direction:ltr}.item s{color:var(--soft)}
+.item .add{position:absolute;left:18px;bottom:16px;width:68px;height:68px;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}.item .add svg{width:100%;height:100%;display:block}
+.item.main{grid-row:1/3;background:var(--coral);color:var(--navy);padding:40px}.main .pic svg{height:clamp(380px,32vw,560px);margin-top:-90px}.main h3{font-size:var(--title);letter-spacing:-.03em}.main .u,.main s{color:var(--navy);font-size:var(--text)}.main .p b{font-size:var(--giant)}
+.main .add{left:34px;bottom:34px;width:112px;height:112px}
+.off{position:absolute;top:22px;right:22px;z-index:1;background:var(--navy);color:#fff;border-radius:24px;padding:9px 16px 10px;font-size:var(--tiny);font-weight:700;direction:ltr}
+
+footer{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+footer .wrap{position:relative;padding-top:clamp(90px,8vw,150px);padding-bottom:40px}
+.end{display:flex;align-items:end;gap:60px;flex-wrap:wrap;margin-bottom:100px}.end h2{font-size:var(--giant)}
+.cols{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:40px 7%;position:relative;z-index:1}.cols div{display:flex;flex-direction:column;align-items:flex-start}.cols h3{margin-bottom:16px}.cols a{padding:7px 0;color:#C8CCD6;transition:color .2s}
+.tiny{font-size:var(--tiny);line-height:var(--lh-tiny);letter-spacing:var(--ls-tiny);font-weight:400;color:#C8CCD6;margin-top:80px}
+.bigplus{position:absolute;left:-70px;bottom:-60px;width:clamp(380px,34vw,640px)}.bigplus svg{display:block;width:100%}
+.stop{position:fixed;left:18px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 24px -8px #0f162880;cursor:pointer;display:grid;place-items:center}.stop svg{width:18px;fill:var(--navy)}
+
+/* המסך של "מי אנחנו" */
+.app{width:1500px;height:720px;font:500 18px/1.1 Ploni,sans-serif}
+.app b{font-family:"Tel Aviv";letter-spacing:-.03em;line-height:1}.app svg{display:block;width:100%;height:100%}
+.pt{position:absolute;border-radius:40px}.pt.n{left:0;top:40px;width:770px;height:680px;background:var(--navy)}.pt.c{right:0;top:40px;width:770px;height:470px;background:var(--coral)}.pt.m{right:0;top:440px;width:770px;height:280px;background:var(--mint)}
+.frame{position:absolute;inset:84px 48px 44px;border-radius:38px;background:#ffffff52;border:1.5px solid #ffffff8c;padding:14px}
+.scr{height:100%;border-radius:26px;background:var(--bg);display:grid;grid-template-columns:224px 1fr;gap:26px;padding:22px}
+.menu{background:#fff;border-radius:20px;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.menu b{font-size:24px;padding:4px 12px 18px}.mi{display:flex;align-items:center;gap:13px;height:54px;padding:0 12px;border-radius:14px;font-size:20px;color:var(--soft)}.mi svg{width:24px;height:24px;flex:none}
+.mi.up{background:#fff;color:var(--navy);font-weight:700;position:relative;z-index:2}.mi.up u{margin-right:auto;width:36px;height:36px;border-radius:50%;background:var(--coral);color:var(--navy);display:grid;place-items:center;text-decoration:none;flex:none}.mi.up .v-num{font-size:17px}
+.main-s{display:grid;grid-template-rows:auto 1fr 1fr;gap:18px;min-width:0}.main-s>b{font-size:42px;padding:8px 0 4px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:18px}.r4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cd{background:#fff;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;min-width:0}
+.cd>span{color:var(--soft);font-size:18px}.cd>b{font-size:60px}.cd>b.w{font-size:40px}.cd.k{background:var(--navy);color:#fff}.cd.k>span{color:#C8CCD6}
+.cd .gr{position:absolute;left:18px;right:18px;bottom:16px;height:78px;width:calc(100% - 36px)}
+.bub{position:absolute;left:calc(32.35% - 30px);bottom:98px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;font-size:21px;font-weight:700;white-space:nowrap;box-shadow:0 18px 30px -14px #0f1628a6}.bub::after{content:"";position:absolute;left:28px;bottom:-7px;width:16px;height:16px;background:var(--navy);transform:rotate(45deg)}
+.pr{align-items:center;padding:12px 14px 16px}.pr i{height:96px;width:100%}.pr b{font-size:24px}.pr .v-bar{width:70%!important;height:8px!important}
+.note{position:absolute;left:12px;top:14px;width:372px;height:96px;border-radius:24px;background:#fff;display:flex;align-items:center;gap:16px;padding:0 16px;font-size:23px;font-weight:700;box-shadow:0 26px 44px -18px #0f162899}.note i{width:62px;height:62px;border-radius:50%;background:var(--mint);padding:15px;flex:none}
+
+@media(hover:hover) and (pointer:fine){
+.btn:hover{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.btn.line:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.coral:hover{background:var(--mint);border-color:var(--mint)}
+.top nav a:hover,.txt:hover{border-color:var(--coral)}
+.ways a:hover i{transform:translateY(-10px)}
+.item:hover .pic svg{transform:translateY(-12px)}
+.item .add:hover{transform:rotate(90deg)}
+.cols a:hover{color:var(--mint)}
+}
+html{-webkit-tap-highlight-color:transparent;scrollbar-color:var(--navy) var(--bg)}::selection{background:var(--mint);color:var(--navy)}
+.btn:active,.item .add:active{scale:.96}
+.hero,#who{overflow-x:clip}
+.cols a{padding:9px 0 10px}
+
+@media(max-width:1100px){.top nav{display:none}.grid{grid-template-columns:1fr 1fr;grid-template-rows:none}.item.main{grid-column:1/3;grid-row:auto}.head{flex-direction:column;align-items:start;gap:26px}}
+@media(max-width:1023px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:20px}.hero .say{padding-top:3svh}.hero .fit{flex:1;height:auto;min-height:0}}
+@media(max-width:767px){
+.top .wrap{gap:10px}.acts{gap:12px}.btn{min-height:54px;padding:8px 28px 10px}.btn.sm{min-height:44px;padding:4px 15px 6px}
+.hero{gap:8px;padding-bottom:20px}.hero .say p{margin:3.4vw 0 4.6vw}
+.head{margin-bottom:9vw;gap:5vw}
+#app{aspect-ratio:520/850}.app{width:520px;height:850px}.pt.n{width:300px;height:780px}.pt.c{width:280px;height:460px}.pt.m{width:280px;top:450px;height:370px}
+.frame{inset:96px 20px 60px}.scr{display:block;padding:18px}.menu{background:none;padding:0;height:0}.menu>*{display:none}.menu .mi.up{display:flex;position:absolute;right:26px;bottom:-34px;height:66px;width:250px;border-radius:20px;font-size:23px}
+.main-s{height:100%;grid-template-rows:auto 2.1fr 1fr;gap:14px}.main-s>b{font-size:38px}.r3{grid-template-columns:1fr 1fr;gap:14px}.r3 .cd:last-child{grid-column:1/3}.r4{grid-template-columns:repeat(3,1fr);gap:14px}.r4 .cd:last-child{display:none}.cd>b{font-size:50px}.cd>b.w{font-size:36px}.cd>span{font-size:19px}.cd.pr>b{font-size:30px}
+.proof .wrap{grid-template-columns:1fr;gap:12vw}
+.stack li{top:calc(var(--top) + 8px + var(--i)*12px);margin-bottom:20px}.stack article{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:min(620px,calc(100svh - var(--top) - 64px));border-radius:32px}
+.step{padding:7vw 6% 5vw}.no{font-size:42vw}.step h3{margin-bottom:2.4vw}.view em{top:14px;left:14px}
+.two .btn{width:100%}.two{gap:12px}
+.ways ul{grid-template-columns:1fr;gap:26px;margin-top:10vw;position:relative}.ways ul::before{content:"";position:absolute;width:4px;background:#C8CCD6;top:60px;bottom:-40px;right:53px}
+.ways{text-align:right}.ways li a{display:grid;grid-template-columns:110px 1fr;justify-items:start;gap:2px 20px;position:relative}.ways i{width:110px;height:110px;margin:0;grid-row:1/3}.ways i svg{width:50px;height:46px}.ways b{align-self:end}.ways li span{align-self:start}
+.join .lines{display:none}.join{margin-top:38px}.cart{width:110px;height:110px;margin:0;padding:27px;position:relative}
+.grid{gap:12px}.item{padding:16px;min-height:64vw}.item .pic{padding-top:5vw}.item .pic svg{height:28vw}.item .off{top:10px;right:10px;padding:6px 11px 7px}.item h3{font-size:4.9vw}.item .p{flex-direction:column;gap:2px}.item .p b{font-size:7vw}.item .add{width:13vw;height:13vw;left:10px;bottom:10px}
+.item.main{padding:22px;margin-top:8vw}.main .pic svg{height:74vw;margin-top:-18vw}.main h3{font-size:var(--title)}.main .p b{font-size:13vw}.main .add{width:22vw;height:22vw;left:18px;bottom:18px}
+.end{margin-bottom:16vw;gap:30px}.cols{grid-template-columns:1fr;gap:34px}.cols a{padding:9px 0}.tiny{margin-top:60vw}.bigplus{width:70vw;left:-14vw;bottom:8vw}.stop{left:12px;bottom:12px;width:44px;height:44px}
+}
+@media(max-height:560px){.hero{height:auto}.hero .fit{min-height:360px}.stack li{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+
+/* ההירו לפי "הירו - הצעה חדשה" בפיגמה (2026-12-21). לוח 720x500, ממלא את כל רוחב הקופסה */
+#hero .board{font:500 16px/1.1 Ploni,sans-serif;color:var(--navy)}
+#hero .board *{box-sizing:border-box}
+#hero .board>*,.h-in>*,.h-sum>*,.h-prod>*,.h-row>*{position:absolute}
+#hero{--sh:0 8px 20px #0f16281a}
+.h-sum{width:431px;height:315px;background:#fff;border-radius:12px;box-shadow:var(--sh)}
+.h-sum small,.h-sum p{white-space:nowrap;line-height:1;font-family:"Tel Aviv",sans-serif;font-weight:700;color:var(--navy)}
+.h-sum small{right:24px;top:22px;font-size:11.5px}.h-sum p{right:22px;top:33px;font-size:23px}
+.h-row{left:17px;width:397px;height:59px;border-radius:12px;background:#F1F2F5}
+.h-th{right:16px;top:11.5px;width:36px;height:36px;border-radius:12px;background:#fff}.h-th svg{display:block;width:100%;height:100%}
+.h-row .v-bar,.h-prod .v-bar{display:block;background:#CDD2DC}.h-row .v-bar{right:65px;top:19px;height:8px}.h-row .v-bar+.v-bar{top:33px}
+.h-pl,.h-ok,.h-add{display:grid;place-items:center;border-radius:50%;font-style:normal}
+.h-pl{left:17px;top:15.5px;width:28px;height:28px;background:#596071;color:#fff}
+.h-ok{left:16px;top:14.5px;width:30px;height:30px;background:var(--mint);color:var(--navy);padding:6px}.h-ok svg{display:block;width:100%;height:100%}
+.h-tot{display:flex;align-items:center;justify-content:space-between;direction:ltr;width:273px;height:68px;padding:0 23px 0 10px;border-radius:34px;background:#fff;box-shadow:var(--sh);white-space:nowrap}
+.h-tot em{display:grid;place-items:center;width:64px;height:48px;font:700 18px/1 Ploni,sans-serif;font-style:normal;background:var(--coral);color:var(--navy);border-radius:24px}
+.h-tot>b{padding-top:2px;font:700 32px/1 "Tel Aviv",sans-serif;letter-spacing:-.03em;display:flex}.h-tot .v-num::before{content:"₪" counter(n)}
+.h-prod{width:280px;height:342px;background:#fff;border-radius:12px;box-shadow:var(--sh)}
+.h-pic{inset:12px 12px auto;height:182px;border-radius:12px;background:#F1F2F5}
+.h-prod .v-bar{top:222px;right:14px;height:10px}.h-prod .v-bar+.v-bar{top:241px}
+.h-pr{left:14px;top:219px;font-size:29px;line-height:1;color:#596071}.h-prod .h-pr::before{content:"₪" counter(n)}
+.h-step{right:12px;top:282px;width:112px;height:44px;border-radius:22px;background:#F1F2F5;color:#596071;display:flex;align-items:center;justify-content:space-between;padding:0 16px}.h-step b{font-size:17px;line-height:1}
+.h-add{left:12px;top:278px;width:52px;height:52px;background:#1D273F;color:#fff;box-shadow:var(--sh)}
+.h-car{width:120px;height:167px}.h-car svg{display:block;width:100%;height:100%}
+.h-heart{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #DCE0E7,var(--sh);padding:8px}.h-heart svg{display:block;width:100%;height:100%;transform:rotate(-6deg)}
+.h-rate{display:flex;align-items:center;justify-content:space-between;width:166px;height:43px;padding:0 16px 0 17px;border-radius:22px;background:#fff;box-shadow:var(--sh);white-space:nowrap}.h-rate b{font:700 18px/1 "Tel Aviv",sans-serif}
+.h-st{display:block;width:90px;height:16.2px}
+.h-new{display:flex;align-items:center;gap:6px;width:312px;height:96px;padding:0 44px;border-radius:12px;background:var(--navy);box-shadow:var(--sh);color:var(--mint);white-space:nowrap}
+.h-new b{font:700 50px/1 "Tel Aviv",sans-serif;letter-spacing:-.03em}.h-new span{font:600 24px/1 Ploni,sans-serif}.h-new small{display:block;font:500 16px/1 Ploni,sans-serif}
+.h-spark{width:30px;height:30px}
+.h-tog{transform:rotate(-7.6deg);transform-origin:50% 50%}
+.h-tg{position:relative;display:block;width:246px;height:74px;border-radius:37px}
+.h-tg b{position:absolute;right:78px;top:23px;font:700 28px/1 "Tel Aviv",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.h-tg i{position:absolute;top:10px;right:11px;width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:var(--sh)}
+
+/* ההדר לפי הפיגמה: פס לבן מעוגל, ארבעה קישורים, הרשמה וכניסה בגלולות עם אייקון */
+.top{padding:14px var(--side) 0;background:var(--bg)}
+.top .wrap{height:calc(var(--top) - 14px);padding-inline:28px;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 2px #DCE0E7}
+.logo{font-size:clamp(21px,19.5px + .401vw,27.2px);line-height:.85}
+.top nav a{font-size:var(--tiny);font-weight:500}
+.acts{gap:12px}
+.pill{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 8px 0 22px;border-radius:25px;font:600 var(--tiny)/1 Ploni,sans-serif;box-shadow:inset 0 0 0 2px var(--navy);white-space:nowrap;transition:background .25s,color .25s}
+.pill i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--navy)}.pill svg{width:18px;height:18px}
+.pill.dark i{background:var(--navy);color:#fff}
+@media(hover:hover) and (pointer:fine){.pill:hover{background:var(--navy);color:#fff}.pill:hover i{box-shadow:inset 0 0 0 2px #fff}.pill.dark:hover i{background:var(--mint);color:var(--navy);box-shadow:none}}
+
+/* הקומפוזיציה תופסת בדיוק את הגובה של הטקסט: מראש הכותרת עד תחתית הכפתור */
+.hero{align-items:stretch;align-content:center;grid-template-columns:max-content minmax(0,1fr);gap:5%}
+.hero .fit,.hero .fit[id]{height:auto;max-height:none;margin:0;align-self:stretch}
+@media(max-width:1023px){.hero{align-content:stretch}.hero .fit{flex:1;min-height:0}}
+@media(max-width:767px){.hero h1{white-space:normal}.top{padding:8px var(--side) 0}.top .wrap{height:calc(var(--top) - 8px);padding-inline:14px}.pill{height:40px;padding:0 5px 0 12px;gap:6px}.pill i{width:30px;height:30px}.pill:not(.dark){padding:5px;gap:0;font-size:0}}
+.nw{white-space:nowrap}
+
+/* ============================================================
+   החלוקה לאזורים (2026-12-21)
+   אזור: רקע וריווח מהאזור הקודם (--gap).
+   רשת אזור: כל .wrap הוא רשת של --cols עמודות (12 במחשב, 8 בטאבלט, 4 בטלפון).
+   אזור פנימי: תופס מספר שלם של עמודות. האלמנטים בתוכו ברוחב מלא, והרווחים ביניהם רק מהטוקנים.
+   ============================================================ */
+main .wrap,footer .wrap{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--col-gap);align-content:start}
+main .wrap>*,footer .wrap>*{grid-column:1/-1;min-width:0}
+main .hero.wrap{align-content:center;column-gap:var(--col-gap);row-gap:0}
+
+/* קופסה: האלמנטים אחד מתחת לשני, ברוחב מלא, ברווח בינוני */
+.hero .say,.head>div,.proof .wrap>div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--in-m)}
+.hero .say p,.head>div p,.head>p{margin:0;max-width:none}
+.head>div .btn{margin-top:0}
+
+/* הירו: טקסט ומסך, כל אחד חצי (6 ו-6) */
+.hero .say{grid-column:1/span 6}.hero .fit,.hero .fit[id]{grid-column:7/-1}
+@media(max-width:1023px){main .hero.wrap{display:flex;gap:var(--in-m)}.hero .say{padding-top:0}}
+
+/* כותרת של אזור: כותרת בחצי אחד, הטקסט בחצי השני */
+.head{display:grid;grid-template-columns:subgrid;align-items:end;gap:var(--in-m) var(--col-gap);margin-bottom:var(--in-l)}
+.head h2{grid-column:1/span 6;max-width:none}.head>div,.head>p{grid-column:7/-1;max-width:none}
+@media(max-width:1023px){.head h2{grid-column:1/-1}.head>div,.head>p{grid-column:1/span 6}}
+@media(max-width:767px){.head>div,.head>p{grid-column:1/-1}}
+
+/* הוכחה: המספר ב-5 עמודות, הבתים ב-6, ועמודה אחת ריקה ביניהם */
+.proof .wrap{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--in-l) var(--col-gap)}
+.proof .wrap>div{grid-column:1/span 5;gap:var(--in-s)}.proof figure{grid-column:7/-1}
+.huge{margin-bottom:0}figcaption{margin-top:var(--in-s)}
+@media(max-width:1023px){.proof .wrap>div,.proof figure{grid-column:1/-1}}
+
+/* איך זה עובד: הכפתורים ברווח גדול מהכרטיסים */
+.stack li:last-child{margin-bottom:0}
+.two{margin-top:var(--in-l);gap:var(--in-s)}
+
+/* איך מזמינים: שלושה פריטים במרכז. העמודות שוות בכוונה, כי הקווים שמתחברים לעגלה מכוונים לשליש בדיוק */
+.ways ul{margin-top:var(--in-l)}
+.join{margin-top:var(--in-m)}
+@media(max-width:767px){.ways ul{gap:var(--in-m)}.join{margin-top:var(--in-m)}}
+
+/* מבצעים: הכרטיס הראשי 6 עמודות, השאר 3. בטאבלט 4, בטלפון 2 */
+.grid{grid-template-columns:subgrid;gap:var(--col-gap)}
+.item{grid-column:span 3}.item.main{grid-column:span 6;grid-row:1/3}
+@media(max-width:1023px){.grid{grid-template-rows:none}.item{grid-column:span 4}.item.main{grid-column:1/-1;grid-row:auto}}
+@media(max-width:767px){.item{grid-column:span 2}}
+
+/* פוטר: הכותרת בחצי אחד והכפתור בשני, והקישורים ב-3 עמודות כל אחד */
+.end{display:grid;grid-template-columns:subgrid;align-items:end;gap:var(--in-m) var(--col-gap);margin-bottom:var(--in-l)}
+.end h2{grid-column:1/span 6}.end .btn{grid-column:7/-1;justify-self:start}
+.cols{grid-template-columns:subgrid;gap:var(--in-l) var(--col-gap)}.cols>div{grid-column:span 3}.cols h3{margin-bottom:var(--in-s)}
+@media(min-width:768px){.tiny{margin-top:var(--in-l)}}
+@media(max-width:1023px){.end h2,.end .btn{grid-column:1/-1}.cols>div{grid-column:span 4}}
+@media(max-width:767px){.cols>div{grid-column:1/-1}}
+
+/* תפריט: הפס הלבן יוצא מהרשת בדיוק בריווח שבתוכו, כדי שהלוגו והכפתורים יישבו על קו הרשת. בטלפון הפס נשאר בתוך השוליים */
+@media(min-width:768px){.top{padding-inline:calc(var(--side) - 28px)}}
+
+/* כותרת ההירו: נשברת רק אחרי הפסיק, כש"קונים נכון" לא נכנס. "קונים נכון" תמיד יחד */
+/* ויז'ואל ההירו: ממלא תמיד את רוחב הקופסה, והגובה נגזר מהיחס של הלוח, כמו פריים בפיגמה שמגדילים בסקייל */
+main .hero #hero{aspect-ratio:720/500;height:auto;max-height:none;flex:none;align-self:center;justify-self:stretch;width:auto}
+@media(max-width:1023px){main .hero #hero{width:100%}}
+@media(max-width:767px){main .hero #hero{aspect-ratio:461/460}}
+/* טקסט ההירו: מיושר לימין, והקבוצה כולה באמצע הגובה של הקופסה (2026-12-22) */
+main .hero .say{justify-content:center}
+/* פסקת ההירו: שלוש שורות קבועות, והרוחב לפי הראשונה. בלי נקודות בסוף שורה. בטלפון הטקסט רץ, ולכן שם הנקודות חוזרות (2026-12-22, דינה) */
+@media(min-width:768px){main .hero .say p{width:min-content;max-width:100%}main .hero .say p .ln{display:block;white-space:nowrap}main .hero .say .dot{display:none}}
+
+/* בין אזורים פנימיים זה ליד זה: מעבר לרווח בין העמודות, כל קופסה מקבלת חצי מ---in-box בצד שפונה לשנייה.
+   הקופסאות נשארות על העמודות שלהן (חצי-חצי), רק האוויר באמצע גדל. בטאבלט ובטלפון --in-box הוא 0 */
+.hero .say,.head h2,.end h2{margin-inline-end:calc(var(--in-box)/2)}
+main .hero #hero,.head>div,.head>p,.end .btn{margin-inline-start:calc(var(--in-box)/2)}
+
+/* כותרת ההירו: שתי שורות באותו גודל ובאותו רווח אותיות. כשהשורה הארוכה לא נכנסת באזור הפנימי, הכותרת כולה קטנה יחד (2026-12-22, דינה).
+   10.15 = רוחב השורה הארוכה, פי גודל האות. אם משנים את הטקסט, הפונט או מרווח האותיות, מודדים שוב */
+.hero h1 .l1,.hero h1 .l2{display:block}
+@media(min-width:768px){
+main .hero .say{container-type:inline-size}
+.hero h1{font-size:min(var(--giant),calc(100cqi/10.15))}
+.hero h1 .l1,.hero h1 .l2{white-space:nowrap}
+}
+
+/* האנימציה של ההירו: פעם אחת, ונשארת במצב הסופי. שאר הוויז'ואלים בדף ממשיכים בלופ */
+#hero .v-a{animation-iteration-count:1;animation-fill-mode:both}
+
+/* כניסת ההירו (2026-12-22, דינה): בלי פייד. כל אלמנט כבר על המסך ליד המקום שלו, ומתיישב עם קפיץ קטן, אחד אחרי השני */
+.h-in{inset:0;pointer-events:none;animation:h-in .75s cubic-bezier(.25,1.35,.4,1) both;animation-delay:calc(.1s + var(--i)*.055s);animation-play-state:var(--play,running)}
+@keyframes h-in{from{translate:var(--x) var(--y);rotate:var(--r)}}
+@media(prefers-reduced-motion:reduce){.h-in{animation:none}}
+.h-note{display:flex;align-items:center;gap:14px;width:289px;height:82px;padding:0 16px 0 26px;border-radius:12px;background:#fff;box-shadow:0 10px 26px #0f162829;white-space:nowrap;transform-origin:60% 0}
+.h-note i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--mint);color:var(--navy)}.h-note svg{width:28px;height:28px;transform-origin:50% 10%}
+.h-note span{font:500 17px/1.2 Ploni,sans-serif;color:var(--navy)}.h-note b{display:block;margin-bottom:3px;font:700 21px/1 "Tel Aviv",sans-serif;letter-spacing:-.03em}
+.h-car svg{filter:drop-shadow(0 7px 7px #0f162838)}
+/* רוחב קבוע כמו של "14", והספרות נצמדות לטקסט: כך כלום לא קופץ כשהמספר רץ */
+.h-new>b{transform-origin:0 50%;direction:ltr;width:1.24em;text-align:left}
+.h-top .h-th{background:#F1F2F5}
+/* ההירו אחרי שהסיפור נגמר (.live): שלושה אלמנטים לחיצים. הלוגיקה ב-home.js */
+.h-end{width:0;height:0;animation:h-end 1s linear both;animation-play-state:var(--play,running)}@keyframes h-end{from{opacity:.99}to{opacity:1}}
+.live [data-act]{pointer-events:auto;cursor:pointer;transition:scale .3s cubic-bezier(.34,1.56,.64,1),background .5s,color .5s}
+.live [data-act]:hover{scale:1.08}.live .h-heart[data-act]:hover{scale:1.05}.h-heart svg{transition:rotate .35s cubic-bezier(.34,1.56,.64,1)}.live .h-heart:hover svg{rotate:14deg}
+.h-love{pointer-events:none}.h-love svg{display:block;width:100%;height:100%}.live .h-tg[data-act]:hover{scale:1.03}
+.live [data-act]:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.live .h-tg,.live .h-tg>*,.live .h-pr,.live .h-step b{animation:none!important}
+.live .h-pr,.live .h-step b{transition:--n .6s cubic-bezier(.45,0,.25,1)}
+.live .h-tg{background:#30BA9D;color:var(--navy)}
+.live .h-tg b{transform:translateX(58px)}.live .h-tg i{transform:translateX(-169px)}
+.live .h-tg.is-off{background:#CDD2DC;color:#fff}.live .h-tg.is-off>*{transform:none}.live .h-tg>*{transition:transform .5s cubic-bezier(.45,0,.25,1)}
+.h-car.more svg{filter:none}
+@media(prefers-reduced-motion:reduce){.live [data-act],.live .h-tg>*,.live .h-pr,.live .h-step b{transition:none}}
+/* שאר האלמנטים: גדלים מעט מתחת לעכבר וזזים קצת בלחיצה. יד מופיעה על כל מה שמגיב */
+.live .toy{pointer-events:auto;cursor:pointer;user-select:none;transition:scale .35s cubic-bezier(.34,1.56,.64,1)}.h-st{overflow:visible}
+@media(hover:hover){.live .toy:hover:not(:has(.toy:hover,[data-act]:hover)){scale:1.04}.live .h-prod.toy:hover:not(:has([data-act]:hover)),.live .h-sum.toy:hover:not(:has(.toy:hover)),.live .h-row.toy:hover{scale:1.015}.live .h-spark.toy:hover{scale:1.3}}
+@media(prefers-reduced-motion:reduce){.live .toy{transition:none}}
+
+/* ה-X בפינת ההתראה: סוגר אותה, ואחרי 2 שניות ההירו רץ שוב. האזור הלחיץ גדול מהסימן, גם בטלפון */
+.h-note .h-x{position:absolute;left:3px;top:4px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#596071;transition:scale .3s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.h-x::after{content:"";position:absolute;inset:-8px}.h-note .h-x svg{width:11px;height:11px}
+@media(hover:hover){.live .h-note .h-x:hover{background:#F1F2F5;color:var(--navy)}}
